@@ -1,0 +1,61 @@
+============================================================
+   BitWriter, V1.2.190657
+   Copyright (c) 2012-2026 Anlogic Inc.
+   Executable = F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/bin/bw.exe
+   Built at =   17:44:28 Jan 14 2026
+   Run by =     pc
+   Run Date =   Fri Jul 17 16:11:39 2026
+
+   Run on =     CIRBUG
+============================================================
+RUN-1002 : start command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open"
+PRG-8000 ERROR: host cast error: bad lexical cast: source type value could not be interpreted as target, using default: 5555
+RUN-1003 : finish command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open" in  0.005934s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+RUN-1004 : used memory is 59 MB, reserved memory is 36 MB, peak memory is 59 MB
+RUN-1002 : start command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open"
+PRG-8000 ERROR: host cast error: bad lexical cast: source type value could not be interpreted as target, using default: 5555
+RUN-1003 : finish command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open" in  0.002982s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+RUN-1004 : used memory is 87 MB, reserved memory is 54 MB, peak memory is 87 MB
+RUN-1002 : start command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open"
+PRG-8000 ERROR: host cast error: bad lexical cast: source type value could not be interpreted as target, using default: 5555
+RUN-1003 : finish command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open" in  0.008265s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+RUN-1004 : used memory is 87 MB, reserved memory is 54 MB, peak memory is 88 MB
+RUN-1002 : start command "download -bit caiyang_Runs\phy_1\caiyang.bit -mode jtag -spd 7 -cable 0"
+PRG-8000 ERROR: transfer failed
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+PRG-9525 ERROR: Chip validation failed! Please check the connection or type of chip!
+RUN-1003 : finish command "download -bit caiyang_Runs\phy_1\caiyang.bit -mode jtag -spd 7 -cable 0" in  31.524625s wall, 0.562500s user + 1.046875s system = 1.609375s CPU (5.1%)
+
+RUN-1004 : used memory is 88 MB, reserved memory is 54 MB, peak memory is 91 MB
+GUI-8001 ERROR: Downloading failed!
+PRG-8000 ERROR: Connect server failed.
+RUN-1002 : start command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open"
+PRG-8000 ERROR: host cast error: bad lexical cast: source type value could not be interpreted as target, using default: 5555
+RUN-1003 : finish command "connect_cable -host_name 127.0.0.1: -usr_args {-r -s  -f 12 -v -w  -i 0} -open" in  0.002991s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+RUN-1004 : used memory is 89 MB, reserved memory is 55 MB, peak memory is 91 MB
+RUN-1002 : start command "download -bit caiyang_Runs\phy_1\caiyang.bit -mode jtag -spd 7 -cable 0"
+PRG-2014 : Chip validation success: DR1M90
+RUN-1003 : finish command "download -bit caiyang_Runs\phy_1\caiyang.bit -mode jtag -spd 7 -cable 0" in  25.519630s wall, 2.468750s user + 1.500000s system = 3.968750s CPU (15.6%)
+
+RUN-1004 : used memory is 90 MB, reserved memory is 57 MB, peak memory is 237 MB
+GUI-1001 : Downloading succeeded!
+RUN-1002 : start command "connect_cable -close"
+RUN-1003 : finish command "connect_cable -close" in  0.000128s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+RUN-1004 : used memory is 89 MB, reserved memory is 55 MB, peak memory is 237 MB
+RUN-1002 : start command "connect_cable -close"
+RUN-1003 : finish command "connect_cable -close" in  0.000003s wall, 0.000000s user + 0.000000s system = 0.000000s CPU (n/a%)
+
+RUN-1004 : used memory is 89 MB, reserved memory is 55 MB, peak memory is 237 MB

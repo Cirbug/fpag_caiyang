@@ -1,0 +1,31 @@
+============================================================
+   Tang Dynasty, V6.2.190657
+   Copyright (c) 2012-2026 Anlogic Inc.
+   Executable = F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/bin/run.exe
+   Built at =   17:31:49 Jan 14 2026
+   Run by =     pc
+   Run Date =   Fri Jul 17 16:49:56 2026
+
+   Run on =     CIRBUG
+============================================================
+USR-6113 CRITICAL-WARNING: Timing analysis risk for (DR1_PHY_ADC) u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst: clock pin(s) ADC_PL_CLK0,GEN_ADC,U_config_rtl_U_ADC_PL_U_ADC_IP_CORE_clk_eoc is(are) not driven by any clock. 
+Please check sdc and define clock on up stream IO, PLL or any other valid clock sources. 
+Add 'derive_clocks' to sdc if it is driven by a PLL. 
+If it comes from inside hard macro, please check if ip configuration is right, make sure use IPGen and tool will do it all. 
+Contact technical support if everything is right.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_0" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_1" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_10" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_11" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_12" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_13" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_14" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_15" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_2" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+SYN-5045 CRITICAL-WARNING: The pin "adc_vauxn_3" of inst "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487) is virtual pin, but connect to a const net, it will be disconnected. You can connect it to model port or just leave it undriven.
+PHY-5060 CRITICAL-WARNING: Clock net candidate "u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95) has mixed fanouts of 519 clock pins; 1 data/ctrl pins. Example data/ctrl pins: 
+           "u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst.adc_pl_clk" in ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(487). Please check connection of the net in design.
+
+
+DRC RTCLK-5078 WARNING: Detected clock net "cwc_jtck" driven by data port utilizes 12 local routing resource(s):
+           ClockDomain=config_inst.cwc_tck_o, DriverType=AL_PHY_CONFIG, Fanout(Local/Clock/Total)=1/1/1, in NOFILE(0).

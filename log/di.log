@@ -1,0 +1,19 @@
+#[INFO] design_integrator V2026.01 (APP main), Windows 64bit (Release), Build 189578 2026/01/29, 17:05:53 Jan 29 2026 on WIN10-204
+#[INFO] Run at Fri Jul 17 16:39:17 2026
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/.agents/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/.git/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/adc_sample_verify_Runs/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/al_ip/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/caiyang_Runs/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/constrains/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/hdl/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/log/Design.xml) does not exist.
+#[INFO] The Design.xml (F:/Anlogicspace/caiyang/verify_build/Design.xml) does not exist.
+si_select_window DesignIntegrator
+si_resize_window DesignIntegrator 2560 1459
+si_close_window DesignIntegrator
+si_select_dialog ExitDesignIntegrator
+si_resize_dialog ExitDesignIntegrator 1200 400
+si_click_push_button ExitDesignIntegrator Exit
+si_exit
+#[INFO] Exit 0

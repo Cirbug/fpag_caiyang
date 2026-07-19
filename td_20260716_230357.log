@@ -1,0 +1,173 @@
+============================================================
+   Tang Dynasty, V6.2.190657
+   Copyright (c) 2012-2026 Anlogic Inc.
+   Executable = F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/bin/td_commands_prompt.exe
+   Built at =   17:31:49 Jan 14 2026
+   Run by =     pc
+   Run Date =   Thu Jul 16 23:03:57 2026
+
+   Run on =     CIRBUG
+============================================================
+RUN-1002 : start command "create_project adc_sample_verify F:/Anlogicspace/caiyang/verify_build -family dr1 -device DR1M90GEG400 -speed 2"
+PRJ-1005 : Command create_project success.
+RUN-1002 : start command "import_device dr1_90.db -package DR1M90GEG400"
+RUN-1001 : Using default speed grade: 2
+ARC-1001 : Device Initialization.
+ARC-1001 : --------------------------------------------------------
+ARC-1001 :           OPTION          |      IO       |   SETTING   
+ARC-1001 : --------------------------------------------------------
+ARC-1001 :   non_jtag_persist(none)  |    35 IOs     |    gpio    
+ARC-1001 :            jtag           |  F9/J6/G6/F6  |  dedicate  
+ARC-1001 : --------------------------------------------------------
+RUN-1003 : finish command "import_device dr1_90.db -package DR1M90GEG400" in  4.169656s wall, 3.609375s user + 0.234375s system = 3.843750s CPU (92.2%)
+
+RUN-1004 : used memory is 374 MB, reserved memory is 360 MB, peak memory is 407 MB
+RUN-1002 : start command "open_project adc_sample_verify.al"
+PRJ-7003 CRITICAL-WARNING: Device speed "2" is invalid for DR1M90GEG400, auto change to default speed "-2".
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-5007 WARNING: could not find top-level module/unit; aborting hierarchy tree creation
+PRJ-1401 : Successfully analyzed 0 source files.
+RUN-1003 : finish command "create_project adc_sample_verify F:/Anlogicspace/caiyang/verify_build -family dr1 -device DR1M90GEG400 -speed 2" in  4.231503s wall, 3.625000s user + 0.234375s system = 3.859375s CPU (91.2%)
+
+RUN-1004 : used memory is 375 MB, reserved memory is 360 MB, peak memory is 407 MB
+RUN-1002 : start command "add_files F:/Anlogicspace/caiyang/verify_build/hdl/adc_sample_top.v"
+PRJ-6602 WARNING: File hdl/adc_sample_top.v doesn't exist. It will be ignored.
+PRJ-1202 : Add files success.
+RUN-1002 : start command "add_files F:/Anlogicspace/caiyang/verify_build/constrains/adc_sample.adc"
+PRJ-6602 WARNING: File constrains/adc_sample.adc doesn't exist. It will be ignored.
+PRJ-1202 : Add files success.
+RUN-1002 : start command "top_module adc_sample_top"
+PRJ-1501 : Current top model is adc_sample_top.
+RUN-1002 : start command "reset_runs syn_1"
+PRJ-1412 : reset_run syn_1.
+RUN-1002 : start command "launch_runs syn_1 phy_1"
+PRJ-1403 : syn_1 phy_1 is launched.
+PRJ-1404 : Run log file is F:/Anlogicspace/caiyang/verify_build/adc_sample_verify_Runs/syn_1/run.log.
+PRJ-1404 : Run log file is F:/Anlogicspace/caiyang/verify_build/adc_sample_verify_Runs/phy_1/run.log.
+RUN-1002 : start command "wait_run syn_1"
+PRJ-1405 : Waiting for run syn_1 to finish.
+PRJ-1409 : launch_runs syn_1 phy_1  -jobs 1.
+PRJ-5303 WARNING: Run syn_1 failed.
+============================================================
+   Tang Dynasty, V6.2.190657
+   Copyright (c) 2012-2026 Anlogic Inc.
+   Executable = F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/bin/run.exe
+   Built at =   17:31:49 Jan 14 2026
+   Run by =     pc
+   Run Date =   Thu Jul 16 23:04:02 2026
+
+   Run on =     CIRBUG
+============================================================
+RUN-1002 : start command "import_device dr1_90.db -package DR1M90GEG400 -speed 2"
+ARC-1001 : Device Initialization.
+ARC-1001 : --------------------------------------------------------
+ARC-1001 :           OPTION          |      IO       |   SETTING   
+ARC-1001 : --------------------------------------------------------
+ARC-1001 :   non_jtag_persist(none)  |    35 IOs     |    gpio    
+ARC-1001 :            jtag           |  F9/J6/G6/F6  |  dedicate  
+ARC-1001 : --------------------------------------------------------
+RUN-1003 : finish command "import_device dr1_90.db -package DR1M90GEG400 -speed 2" in  3.243972s wall, 3.031250s user + 0.156250s system = 3.187500s CPU (98.3%)
+
+RUN-1004 : used memory is 357 MB, reserved memory is 350 MB, peak memory is 357 MB
+RUN-1002 : start command "open_project adc_sample_verify.prj"
+PRJ-7001 CRITICAL-WARNING: ../../hdl/adc_sample_top.v: Can't find this file, try to add this file again.
+PRJ-7001 CRITICAL-WARNING: ../../constrains/adc_sample.adc: Can't find this file, try to add this file again.
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-5007 WARNING: could not find top-level module/unit; aborting hierarchy tree creation
+PRJ-1401 : Successfully analyzed 0 source files.
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+RUN-1002 : start command "elaborate -top adc_sample_top"
+HDL-8001 ERROR: Incorrect top-level module name "adc_sample_top", please reset
+PRJ-8806 ERROR: Run syn_1 has exited unexpectedly.
+RUN-1003 : finish command "wait_run syn_1" in  4.003060s wall, 0.015625s user + 0.015625s system = 0.031250s CPU (0.8%)
+
+RUN-1004 : used memory is 375 MB, reserved memory is 360 MB, peak memory is 407 MB
+
+PRJ-1009 : If you need the best result of runs copied into "F:/Anlogicspace/caiyang/verify_build/adc_sample_verify_Runs/best_result" , please execute "save_best_bits" in the Tcl console after all runs complete, or add "save_best_bits" in tcl script after "wait_run" command.

@@ -1,0 +1,1 @@
+set_pin_assignment { led } { LOCATION = R19; IOSTANDARD = LVCMOS18; DRIVESTRENGTH = 8; PULLTYPE = NONE; }

@@ -1,0 +1,99 @@
+standard
+***Report Model: adc_sample_top Device: DR1M90GEG400***
+
+Design Statistics
+#IO                         1   out of    126    0.79%
+  #input                    0
+  #output                   1
+  #inout                    0
+#lut6                     254   out of  52480    0.48%
+#reg                      923
+  #slice reg              923   out of 104960    0.88%
+  #pad reg                  0
+
+Utilization Statistics
+#slice                    623   out of  52480    1.19%
+  #used ram                 8
+    #dram lut               0
+    #shifter lut            8
+  #used logic             615
+    #with luts            246
+    #with adder             0
+    #reg only             369
+#feedthrough              490
+#f7mux                      0   out of  26240    0.00%
+#f8mux                      0   out of  13120    0.00%
+#eram                       1   out of    280    0.36%
+  #eram20k                  1
+  #fifo20k                  0
+#dsp                        0   out of    240    0.00%
+#adc                        1   out of      1  100.00%
+#pad                        1   out of    126    0.79%
+#pll                        0   out of      8    0.00%
+#gclk                       2   out of     32    6.25%
+#lclk                       0   out of     20    0.00%
+#sclk                       3   out of     72    4.17%
+#mlclk                      0   out of      8    0.00%
+#ioclk                      0   out of     16    0.00%
+
+
+Detailed IO Report
+
+  Name    Direction    Location    IOStandard    IOType    DriveStrength    PullType    PackReg    DiffResistor  
+  led      OUTPUT        R19        LVCMOS18      HRIO           8            NONE       NONE          NONE      
+
+Report Clock Domain Luts:
+
+----------------------------------------------------------------------------------------------------------------------------
+  Index   |  Name                   |  Frequency   |  LUT As Logic   |  LUT As Shifter   |  LUT As Dram   |  BRAM   |  DSP
+----------------------------------------------------------------------------------------------------------------------------
+  #1      |  adc_pl_clk             |  2MHz        |  262            |  16               |  0             |  1      |  0
+  #2      |  config_inst.cwc_tck_o  |  10MHz       |  107            |  0                |  0             |  0      |  0
+  #3      |  config_inst.tck_i      |  10MHz       |  10             |  0                |  0             |  0      |  0
+----------------------------------------------------------------------------------------------------------------------------
+
+Clock Resource Statistics
+Index     ClockNet                              Type            DriverType         Driver                   ClockFanout        GclkLocation
+#1        u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk    InferredGclk    oscdiv             u_adc_oscdiv.osc_clk     354                x79y59z16
+#2        cwc_jtck                              InferredGclk    config             config_inst.cwc_tck_o    222                x79y59z17
+
+Report Hierarchy Area:
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|Instance                                                     |Module            |logic lut |ripple  |seq     |eram    |dsp     |dram lut |shifter lut |f7mux   |f8mux   |pll     |adc    |soc     |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|top                                                          |adc_sample_top    |246       |0       |923     |1       |0       |0        |8           |0       |0       |0       |1      |0       |
+|  u_ADC_CORE                                                 |ADC_CORE          |3         |0       |6       |0       |0       |0        |0           |0       |0       |0       |1      |0       |
+|    DR1_ADC_Inst                                             |DR1_ADC_ADC_CORE  |3         |0       |6       |0       |0       |0        |0           |0       |0       |0       |1      |0       |
+|  auto_created_cwc1                                          |auto_created_cwc1 |150       |0       |351     |1       |0       |0        |8           |0       |0       |0       |0      |0       |
+|    wrapper_cwc_top                                          |                  |150       |0       |351     |1       |0       |0        |8           |0       |0       |0       |0      |0       |
+|      U_cwc                                                  |                  |147       |0       |289     |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|        TRIG_ONLY_MODE$U_emb_ctrl                            |                  |29        |0       |36      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|        U_cwc_bus_top                                        |                  |60        |0       |131     |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|          CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det     |                  |35        |0       |71      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|          CWC_BUS_DETECTOR[4]$NON_BUS_DETECTOR$U_cwc_bus_det |                  |6         |0       |15      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|          CWC_BUS_DETECTOR[3]$NON_BUS_DETECTOR$U_cwc_bus_det |                  |5         |0       |14      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|          CWC_BUS_DETECTOR[0]$BUS_DETECTOR$U_cwc_bus_det     |                  |9         |0       |19      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|          CWC_BUS_DETECTOR[2]$NON_BUS_DETECTOR$U_cwc_bus_det |                  |5         |0       |12      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|      watch_pipe                                             |                  |0         |0       |36      |0       |0       |0        |8           |0       |0       |0       |0      |0       |
+|      status_pipe                                            |                  |1         |0       |22      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|      U_cwc_ram                                              |                  |0         |0       |0       |1       |0       |0        |0           |0       |0       |0       |0      |0       |
+|  debug_hub_top                                              |top_debug_hub     |83        |0       |542     |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|    U_0_handshake_sync_stat                                  |                  |5         |0       |54      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|      U_handshake_sync                                       |                  |2         |0       |10      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|    U_0_register                                             |                  |66        |0       |220     |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|    U_tap                                                    |                  |7         |0       |8       |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|    U_0_handshake_sync_ctrl                                  |                  |3         |0       |172     |0       |0       |0        |0           |0       |0       |0       |0      |0       |
+|      U_handshake_sync                                       |                  |1         |0       |12      |0       |0       |0        |0           |0       |0       |0       |0      |0       |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
+DataNet Average Fanout:
+
+   Index     Fanout    Nets  
+    #1         1       721   
+    #2         2       190   
+    #3         3        68   
+    #4         4        28   
+    #5        5-10      66   
+    #6       11-50      6    
+  Average     1.81           

@@ -1,0 +1,24 @@
+Location         : F:\Anlogicspace\caiyang\caiyang_Runs\phy_1
+Running with     : Tang Dynasty v6.2.190657
+                   Copyright (c) 2012-2026 Anlogic Inc.
+Top Model        : adc_sample_top
+Device           : DR1M90GEG400
+Speed            : 2
+
+Timing Mode      : final
+Setup            : WNS   523ps  TNS        0ps  NUM_FEPS     0
+Hold             : WNS    39ps  TNS        0ps  NUM_FEPS     0
+
+Flow Statistics  :
+--------------------------------------------------------------------------------------------------
+     command     |  #calls  |  wall time  |  cpu time(s)  |  used memory(mb)  |  peak memory(mb)  
+--------------------------------------------------------------------------------------------------
+      place      |    1     |  44s(61%)   |   283(73%)    |        618        |        707        
+      route      |    1     |  23s(32%)   |    96(25%)    |       1572        |       1702        
+  import_device  |    1     |   3s(4%)    |     3(0%)     |        374        |        407        
+    fix_hold     |    1     |   1s(1%)    |     1(0%)     |       1650        |       1702        
+    import_db    |    3     |   0s(0%)    |     0(0%)     |        398        |        407        
+      pack       |    1     |   0s(0%)    |     0(0%)     |        413        |        413        
+--------------------------------------------------------------------------------------------------
+      total      |    8     |    1m11s    |      383      |       1650        |       1702        
+--------------------------------------------------------------------------------------------------

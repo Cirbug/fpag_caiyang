@@ -1,0 +1,1971 @@
+Created by          : Tang Dynasty v6.2.190657
+                    : Copyright (c) 2012-2026 Anlogic Inc.
+Generated           : Fri Jul 17 16:55:54 2026
+
+Top Model           : adc_sample_top
+Device              : DR1M90GEG400
+Speed               : 2
+STA coverage        : 99.52%
+Constraint File     : F:/Anlogicspace/caiyang/constrains/adc_sample.sdc;
+Confidence          : Placed
+Check Corner        : Both (Slow and Fast)
+CRPR Enabled        : Yes
+Report Scheme       : 10 end point(s) per path group, 1 path(s) per end point
+
+
+Check Status
+-------------
+
+Corner   | Max      Min     
+------------------------------------
+Slow     | yes      yes     
+Fast     | yes      yes     
+
+
+Timing Status
+--------------------
+	SWNS: 1.401ns, STNS: 0.000ns
+	HWNS: 0.000ns, HTNS: 0.000ns
+	Period Check WNS: 338.317ns
+
+
+Clock Summary
+--------------------
+
+       Clock-Id:       C-Freq       Fanout   Clock-Name
+--------------------------------------------------------------------------------
+           clk0:        2.941          363   adc_pl_clk
+           clk1:       10.000          222   config_inst.cwc_tck_o
+           clk2:       10.000            1   config_inst.tck_i
+           clk3:      133.333            0   config_inst.osc_clk_i
+--------------------------------------------------------------------------------
+
+       Name            Type         Rise(ns)   Fall(ns)          C-Period(ns)     C-Freq(MHz)          R-Period(ns)     R-Freq(MHz)         SWNS(ns)   STNS(ns)         HWNS(ns)   HTNS(ns)         Skew(ns)           Fanout        Max-Level        CC-From    CC-To
+       clk0   Inferred GCLK            0.000    170.000               340.000           2.941                 2.505         399.202          337.495      0.000            0.000      0.000            0.000              363                4             no       no
+       clk1   Inferred GCLK            0.000     50.000               100.000          10.000                 9.790         102.145           45.105      0.000            0.000      0.000            0.000              222               10             no       no
+       clk2           local            0.000     50.000               100.000          10.000                 6.788         147.319           46.606      0.000            0.000      0.000            0.000                1                2             no       no
+       clk3           local            0.000      3.750                 7.500         133.333                 7.500         133.333            0.000      0.000            0.000      0.000            0.000                0                0             no       no
+
+Notes
+----------
+C-Period  :  constraint period
+C-Freq    :  constraint freq
+R-Period  :  report min period
+R-Freq    :  report fmax
+CC-From   :  has path(s) from cross-domain clock
+CC-To     :  has path(s) to cross-domain clock
+
+
+*   Clock R-Period data only takes intra-clock timing. SWNS/STNS/HWNS/HTNS take both intra-clock and inter-clock timing.
+*   If there is mismatch between R-Period and SWNS, check inter-clock timing of this clock as capture clock.
+*   SWNS/STNS/HWNS/HTNS of timing exception (SMCP/SMD) only counted in global Timing Status, not counted in Clock Summary.
+
+Intra clock domain timing
+--------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     adc_pl_clk -> adc_pl_clk
+Type           :     Self
+From Clock     :     adc_pl_clk
+To Clock       :     adc_pl_clk
+Min Period     :     2.505ns
+Fmax           :     399.202MHz
+
+Statistics:
+Max            : SWNS    337.495ns, STNS      0.000ns,         0 Viol Endpoints,       946 Total Endpoints,      2931 Paths Analyzed
+Min            : HWNS      0.000ns, HTNS      0.000ns,         0 Viol Endpoints,         0 Total Endpoints,         0 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 337.495ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_value_and_mask_reg[4]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_1_reg_syn_3.imf (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.377ns (cell 1.266ns (53%), net 1.111ns (47%))
+Clock Skew          : 0.000ns
+Logic Level         : 4 ( LUT6=1  LUT5=1  LUT4=1  LUT1=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_value_and_mask_reg[4]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x084y111z1          0.181    f     0.181          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_value_and_mask_reg[4]_syn_2.oqb
+net (fo=2)                              0.224          0.405          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_value_and_mask[5],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[30]_syn_2.ib
+LUT4                x084y113z1          0.324    f     0.729       1  pin: debug_hub_top/U_0_register/ctrl_shift_reg[30]_syn_2.ofa
+net (fo=1)                              0.136          0.865          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_1_n_syn_4,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[29]_syn_2.ic
+LUT5                x084y113z0          0.287    f     1.152       2  pin: debug_hub_top/U_0_register/ctrl_shift_reg[29]_syn_2.ofa
+net (fo=1)                              0.417          1.569          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_1_n_syn_6,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_0_reg_syn_3.ib
+LUT6                x081y111z0          0.241    r     1.810       3  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_0_reg_syn_3.ofb
+net (fo=1)                              0.334          2.144          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_1_n_syn_2,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_1_reg_syn_3.imf
+LUT1 (reg)          x084y110z0          0.233    f     2.377       4  net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_1,  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.377               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_1_reg_syn_3.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.495               
+
+Slack               : 337.652ns
+Begin Point         : startup_count_reg[3]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[0]_syn_2.ceb (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.220ns (cell 0.602ns (27%), net 1.618ns (73%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[3]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x111y119z3          0.181    f     0.181          pin: startup_count_reg[3]_syn_2.oqb
+net (fo=5)                              0.746          0.927          net: startup_count[4],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_preamble_reg_syn_12.ib
+LUT4                x091y116z3          0.324    f     1.251       1  pin: debug_hub_top/U_0_register/ctrl_preamble_reg_syn_12.ofa
+net (fo=3)                              0.337          1.588          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: discard_first_conversion_reg_syn_8.ie
+LUT5                x092y114z7          0.097    f     1.685       2  pin: discard_first_conversion_reg_syn_8.ofb
+net (fo=12)                             0.535          2.220          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[0]_syn_2.ceb
+reg                 x104y114z0          0.000    f     2.220               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.220               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[0]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.652               
+
+Slack               : 337.652ns
+Begin Point         : startup_count_reg[3]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/watch_pipe/data_in_d1_reg[6]_syn_2.ceb (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.220ns (cell 0.602ns (27%), net 1.618ns (73%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[3]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x111y119z3          0.181    f     0.181          pin: startup_count_reg[3]_syn_2.oqb
+net (fo=5)                              0.746          0.927          net: startup_count[4],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_preamble_reg_syn_12.ib
+LUT4                x091y116z3          0.324    f     1.251       1  pin: debug_hub_top/U_0_register/ctrl_preamble_reg_syn_12.ofa
+net (fo=3)                              0.337          1.588          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: discard_first_conversion_reg_syn_8.ie
+LUT5                x092y114z7          0.097    f     1.685       2  pin: discard_first_conversion_reg_syn_8.ofb
+net (fo=12)                             0.535          2.220          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/watch_pipe/data_in_d1_reg[6]_syn_2.ceb
+reg                 x104y114z3          0.000    f     2.220               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.220               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/watch_pipe/data_in_d1_reg[6]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.652               
+
+Slack               : 337.699ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_reg_and_mask_reg[11]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_2_reg_syn_3.imf (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.173ns (cell 1.257ns (57%), net 0.916ns (43%))
+Clock Skew          : 0.000ns
+Logic Level         : 4 ( LUT6=1  LUT5=1  LUT4=1  LUT1=1 )
+Max Fanout          : 2
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_reg_and_mask_reg[11]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x084y109z7          0.175    r     0.175          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_reg_and_mask_reg[11]_syn_2.oqa
+net (fo=2)                              0.236          0.411          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/bus_reg_and_mask[11],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_4_n_syn_21.ib
+LUT4                x083y110z2          0.324    f     0.735       1  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_4_n_syn_21.ofa
+net (fo=1)                              0.224          0.959          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_4_n_syn_8,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_4_n_syn_23.ia
+LUT6                x081y110z3          0.238    r     1.197       2  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_4_n_syn_23.ofb
+net (fo=1)                              0.320          1.517          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_4_n_syn_16,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_5_reg_syn_3.ic
+LUT5                x084y110z5          0.287    f     1.804       3  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_5_reg_syn_3.ofa
+net (fo=1)                              0.136          1.940          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_5_n,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_2_reg_syn_3.imf
+LUT1 (reg)          x084y110z3          0.233    f     2.173       4  net: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_2,  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.173               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/U_cwc_bus_top/CWC_BUS_DETECTOR[1]$BUS_DETECTOR$U_cwc_bus_det/compare_result_2_reg_syn_3.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.699               
+
+Slack               : 337.715ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[10]_syn_2.ib (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.157ns (cell 1.063ns (49%), net 1.094ns (51%))
+Clock Skew          : 0.000ns
+Logic Level         : 3 ( LUT6=2  LUT5=1 )
+Max Fanout          : 20
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y103z1          0.175    r     0.175          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.oqa
+net (fo=20)                             0.743          0.918          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length[0],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.id
+LUT5                x108y110z0          0.188    f     1.106       1  pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.ofa
+net (fo=1)                              0.215          1.321          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_6,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ib
+LUT6                x108y109z5          0.241    r     1.562       2  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ofb
+net (fo=3)                              0.136          1.698          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_8,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[10]_syn_2.ib
+LUT6 (reg)          x108y109z7          0.459    r     2.157       3  net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long[10],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.157               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[10]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.715               
+
+Slack               : 337.744ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[7]_syn_2.cea (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.128ns (cell 0.816ns (38%), net 1.312ns (62%))
+Clock Skew          : 0.000ns
+Logic Level         : 3 ( LUT6=1  LUT5=1  LUT2=1 )
+Max Fanout          : 20
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y103z1          0.175    r     0.175          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.oqa
+net (fo=20)                             0.743          0.918          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length[0],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.id
+LUT5                x108y110z0          0.188    f     1.106       1  pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.ofa
+net (fo=1)                              0.215          1.321          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_6,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ib
+LUT6                x108y109z5          0.241    r     1.562       2  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ofb
+net (fo=3)                              0.136          1.698          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_8,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.imf
+LUT2                x108y109z1          0.212    f     1.910       3  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.ofa
+net (fo=11)                             0.218          2.128          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/mux1_syn_2[10],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[7]_syn_2.cea
+reg                 x109y109z4          0.000    f     2.128               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.128               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[7]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.744               
+
+Slack               : 337.744ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[7]_syn_2.ceb (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.128ns (cell 0.816ns (38%), net 1.312ns (62%))
+Clock Skew          : 0.000ns
+Logic Level         : 3 ( LUT6=1  LUT5=1  LUT2=1 )
+Max Fanout          : 20
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y103z1          0.175    r     0.175          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.oqa
+net (fo=20)                             0.743          0.918          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length[0],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.id
+LUT5                x108y110z0          0.188    f     1.106       1  pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.ofa
+net (fo=1)                              0.215          1.321          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_6,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ib
+LUT6                x108y109z5          0.241    r     1.562       2  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ofb
+net (fo=3)                              0.136          1.698          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_8,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.imf
+LUT2                x108y109z1          0.212    f     1.910       3  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.ofa
+net (fo=11)                             0.218          2.128          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/mux1_syn_2[10],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[7]_syn_2.ceb
+reg                 x109y109z4          0.000    f     2.128               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.128               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[7]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.744               
+
+Slack               : 337.750ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[2]_syn_2.cea (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.122ns (cell 0.816ns (38%), net 1.306ns (62%))
+Clock Skew          : 0.000ns
+Logic Level         : 3 ( LUT6=1  LUT5=1  LUT2=1 )
+Max Fanout          : 20
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y103z1          0.175    r     0.175          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.oqa
+net (fo=20)                             0.743          0.918          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length[0],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.id
+LUT5                x108y110z0          0.188    f     1.106       1  pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.ofa
+net (fo=1)                              0.215          1.321          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_6,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ib
+LUT6                x108y109z5          0.241    r     1.562       2  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ofb
+net (fo=3)                              0.136          1.698          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_8,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.imf
+LUT2                x108y109z1          0.212    f     1.910       3  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.ofa
+net (fo=11)                             0.212          2.122          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/mux1_syn_2[10],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[2]_syn_2.cea
+reg                 x108y110z5          0.000    f     2.122               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.122               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[2]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.750               
+
+Slack               : 337.750ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[2]_syn_2.ceb (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.122ns (cell 0.816ns (38%), net 1.306ns (62%))
+Clock Skew          : 0.000ns
+Logic Level         : 3 ( LUT6=1  LUT5=1  LUT2=1 )
+Max Fanout          : 20
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y103z1          0.175    r     0.175          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.oqa
+net (fo=20)                             0.743          0.918          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length[0],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.id
+LUT5                x108y110z0          0.188    f     1.106       1  pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.ofa
+net (fo=1)                              0.215          1.321          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_6,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ib
+LUT6                x108y109z5          0.241    r     1.562       2  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ofb
+net (fo=3)                              0.136          1.698          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_8,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.imf
+LUT2                x108y109z1          0.212    f     1.910       3  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.ofa
+net (fo=11)                             0.212          2.122          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/mux1_syn_2[10],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[2]_syn_2.ceb
+reg                 x108y110z5          0.000    f     2.122               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.122               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[2]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.750               
+
+Slack               : 337.750ns
+Begin Point         : auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[3]_syn_2.cea (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.122ns (cell 0.816ns (38%), net 1.306ns (62%))
+Clock Skew          : 0.000ns
+Logic Level         : 3 ( LUT6=1  LUT5=1  LUT2=1 )
+Max Fanout          : 20
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y103z1          0.175    r     0.175          pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length_reg[0]_syn_2.oqa
+net (fo=20)                             0.743          0.918          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/trig_length[0],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.id
+LUT5                x108y110z0          0.188    f     1.106       1  pin: auto_created_cwc1/wrapper_cwc_top/status_pipe/data_in_d1_reg[6]_syn_2.ofa
+net (fo=1)                              0.215          1.321          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_6,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ib
+LUT6                x108y109z5          0.241    r     1.562       2  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_10.ofb
+net (fo=3)                              0.136          1.698          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_b[10]_syn_8,  NOFILE(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.imf
+LUT2                x108y109z1          0.212    f     1.910       3  pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/wt_ce_reg_syn_3.ofa
+net (fo=11)                             0.212          2.122          net: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/mux1_syn_2[10],  F:\AnlogicFpga\TD_Release_2026.1_6.2.190.657\ip/apm/apm_cwc/apm_cwc.sv(0)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[3]_syn_2.cea
+reg                 x108y110z4          0.000    f     2.122               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.122               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=1)                              0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkin[0]
+GCLK                x079y059z16         0.000          0.000          pin: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_created_gclkinst.clkout
+net (fo=355)                            0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk_syn_1,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: auto_created_cwc1/wrapper_cwc_top/U_cwc/TRIG_ONLY_MODE$U_emb_ctrl/addr_long_reg[3]_syn_2.clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        339.932               
+clock uncertainty                      -0.060        339.872               
+clock pessimism                         0.000        339.872               
+--------------------------------------------------------------------  ---------------
+Required                                             339.872               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.750               
+
+
+Period Check
+----------------------------------------------------------------------------------------------------
+    Type       Setting(ns)      Required(ns)         Slack(ns)   Point
+--------------------------------------------------------------------------------
+ SHIFTER           340.000             1.683           338.317   auto_created_cwc1/wrapper_cwc_top/watch_pipe/data_in_d1[0]_syn_4.sclk
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     config_inst.cwc_tck_o -> config_inst.cwc_tck_o
+Type           :     Self
+From Clock     :     config_inst.cwc_tck_o
+To Clock       :     config_inst.cwc_tck_o
+Min Period     :     3.496ns
+Fmax           :     286.041MHz
+
+Statistics:
+Max            : SWNS     48.252ns, STNS      0.000ns,         0 Viol Endpoints,       817 Total Endpoints,      2197 Paths Analyzed
+Min            : HWNS      0.000ns, HTNS      0.000ns,         0 Viol Endpoints,         0 Total Endpoints,         0 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[56]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[56]_syn_2.ceb
+reg                 x081y108z0          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[56]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[57]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[57]_syn_2.ceb
+reg                 x081y108z1          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[57]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[58]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[58]_syn_2.ceb
+reg                 x081y108z2          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[58]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[59]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[59]_syn_2.ceb
+reg                 x081y108z3          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[59]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[61]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[61]_syn_2.ceb
+reg                 x083y106z0          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[61]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[62]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[62]_syn_2.ceb
+reg                 x083y106z2          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[62]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[63]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[63]_syn_2.ceb
+reg                 x083y106z1          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[63]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.252ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ctrl_shift_reg[64]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.422ns (cell 0.484ns (34%), net 0.938ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.666         52.179          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[64]_syn_2.ceb
+reg                 x083y106z3          0.000    f    52.179               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.179               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ctrl_shift_reg[64]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.252               
+
+Slack               : 48.253ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ip_ctrl_reg[50]_syn_2.cea (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.421ns (cell 0.484ns (34%), net 0.937ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.665         52.178          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ip_ctrl_reg[50]_syn_2.cea
+reg                 x082y107z3          0.000    f    52.178               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.178               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ip_ctrl_reg[50]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.253               
+
+Slack               : 48.253ns
+Begin Point         : debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk (falling edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/ip_ctrl_reg[60]_syn_2.cea (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.cwc_tck_o falling@50.000ns }
+Data Path Delay     : 1.421ns (cell 0.484ns (34%), net 0.937ns (66%))
+Clock Skew          : 0.098ns
+Logic Level         : 2 ( LUT2=2 )
+Max Fanout          : 76
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.757          0.757          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.757          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.757          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.757          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.clk
+launch edge                            50.000    f    50.757               
+--------------------------------------------------------------------  ---------------
+clk2q               x092y117z2          0.175    r    50.932          pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.oqa
+net (fo=1)                              0.136         51.068          net: debug_hub_top/U_tap/ctrl_flag_r,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ie
+LUT2                x092y117z5          0.097    f    51.165       1  pin: debug_hub_top/U_tap/ctrl_flag_reg_syn_6.ofb
+net (fo=1)                              0.136         51.301          net: debug_hub_top/U_0_register/update_0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.imf
+LUT2                x092y117z2          0.212    f    51.513       2  pin: debug_hub_top/U_tap/ctrl_flag_r_reg_syn_3.ofa
+net (fo=76)                             0.665         52.178          net: debug_hub_top/U_0_register/ip_ctrl_b_n,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ip_ctrl_reg[60]_syn_2.cea
+reg                 x082y107z2          0.000    f    52.178               
+--------------------------------------------------------------------  ---------------
+Arrival                                               52.178               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/ip_ctrl_reg[60]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 48.253               
+
+
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+
+Inter clock domain timing
+--------------------------------------------------
+
+IP timing
+--------------------------------------------------
+
+Timing details for DR1_PHY_CONFIG
+------------------------------
+
+Timing details for config_inst
+------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     config_inst.cwc_tck_o -> config_inst.tck_i
+Type           :     Same Domain
+From Clock     :     config_inst.cwc_tck_o
+To Clock       :     config_inst.tck_i
+Min Period     :     6.788ns
+Fmax           :     147.319MHz
+
+Statistics:
+Max            : SWNS     46.606ns, STNS      0.000ns,         0 Viol Endpoints,         2 Total Endpoints,        14 Paths Analyzed
+Min            : HWNS      0.000ns, HTNS      0.000ns,         0 Viol Endpoints,         0 Total Endpoints,         0 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 46.606ns
+Begin Point         : debug_hub_top/U_0_register/cwc_vpi_sel_reg[3]_syn_5.clk (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : config_inst.ipb_out_i (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.tck_i falling@50.000ns - config_inst.cwc_tck_o rising@0.000ns }
+Data Path Delay     : 2.590ns (cell 1.183ns (45%), net 1.407ns (55%))
+Clock Skew          : 0.744ns
+Logic Level         : 2 ( LUT6=1  LUT2=1 )
+Max Fanout          : 5
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.744          0.744          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.744          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.744          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.744          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/cwc_vpi_sel_reg[3]_syn_5.clk
+launch edge                             0.000    r     0.744               
+--------------------------------------------------------------------  ---------------
+clk2q               x091y115z2          0.175    r     0.919          pin: debug_hub_top/U_0_register/cwc_vpi_sel_reg[3]_syn_5.oqa
+net (fo=2)                              0.136          1.055          net: debug_hub_top/U_0_register/cwc_vpi_sel[3],  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_handshake_sync_stat/U_handshake_sync/req_aclk_reg_syn_9.ib
+LUT6                x091y115z1          0.241    r     1.296       1  pin: debug_hub_top/U_0_handshake_sync_stat/U_handshake_sync/req_aclk_reg_syn_9.ofb
+net (fo=5)                              0.623          1.919          net: debug_hub_top/U_0_register/ip_selected,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_handshake_sync_stat/bus_data_r_bclk_reg[0]_syn_2.imf
+LUT2                x104y113z4          0.212    f     2.131       2  pin: debug_hub_top/U_0_handshake_sync_stat/bus_data_r_bclk_reg[0]_syn_2.ofa
+net (fo=1)          x093y119            0.648          2.779          net: cwc_jtdo1,  NOFILE(0)
+                                                                      pin: config_inst.ipb_out_i
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.779               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+capture edge                           50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+output (hard ip)    x093y119           -0.555         49.445               
+clock uncertainty                      -0.060         49.385               
+clock pessimism                         0.000         49.385               
+--------------------------------------------------------------------  ---------------
+Required                                              49.385               
+--------------------------------------------------------------------  ---------------
+Slack                                                 46.606               
+
+Slack               : 47.211ns
+Begin Point         : debug_hub_top/U_0_register/cwc_vpi_sel_reg[3]_syn_5.clk (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : config_inst.ipa_out_i (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.tck_i falling@50.000ns - config_inst.cwc_tck_o rising@0.000ns }
+Data Path Delay     : 1.985ns (cell 0.972ns (48%), net 1.013ns (52%))
+Clock Skew          : 0.744ns
+Logic Level         : 2 ( LUT6=1  LUT2=1 )
+Max Fanout          : 5
+Clock Uncertainty   : 0.060ns (sdc uncertainty: 0.000ns, default uncertainty: 0.060ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.744          0.744          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.744          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.744          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.744          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/cwc_vpi_sel_reg[3]_syn_5.clk
+launch edge                             0.000    r     0.744               
+--------------------------------------------------------------------  ---------------
+clk2q               x091y115z2          0.175    r     0.919          pin: debug_hub_top/U_0_register/cwc_vpi_sel_reg[3]_syn_5.oqa
+net (fo=2)                              0.136          1.055          net: debug_hub_top/U_0_register/cwc_vpi_sel[3],  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_handshake_sync_stat/U_handshake_sync/req_aclk_reg_syn_9.ib
+LUT6                x091y115z1          0.241    r     1.296       1  pin: debug_hub_top/U_0_handshake_sync_stat/U_handshake_sync/req_aclk_reg_syn_9.ofb
+net (fo=5)                              0.424          1.720          net: debug_hub_top/U_0_register/ip_selected,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_handshake_sync_stat/bus_data_r_aclk_reg[23]_syn_2.id
+LUT2                x092y110z4          0.188    f     1.908       2  pin: debug_hub_top/U_0_handshake_sync_stat/bus_data_r_aclk_reg[23]_syn_2.ofa
+net (fo=1)          x093y119            0.453          2.361          net: cwc_jtdo0,  NOFILE(0)
+                                                                      pin: config_inst.ipa_out_i
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.361               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+capture edge                           50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+output (hard ip)    x093y119           -0.368         49.632               
+clock uncertainty                      -0.060         49.572               
+clock pessimism                         0.000         49.572               
+--------------------------------------------------------------------  ---------------
+Required                                              49.572               
+--------------------------------------------------------------------  ---------------
+Slack                                                 47.211               
+
+
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     config_inst.tck_i -> config_inst.cwc_tck_o
+Type           :     Same Domain
+From Clock     :     config_inst.tck_i
+To Clock       :     config_inst.cwc_tck_o
+Min Period     :     9.790ns
+Fmax           :     102.145MHz
+
+Statistics:
+Max            : SWNS     45.105ns, STNS      0.000ns,         0 Viol Endpoints,       247 Total Endpoints,       424 Paths Analyzed
+Min            : HWNS      0.000ns, HTNS      0.000ns,         0 Viol Endpoints,         0 Total Endpoints,         0 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 45.105ns
+Begin Point         : config_inst.cwc_rst_o (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_tap/rst_reg_syn_7.asr (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : recovery
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 5.458ns (cell 3.071ns (56%), net 2.387ns (44%))
+Clock Skew          : 0.659ns
+Logic Level         : 10 ( LUT1=10 )
+Max Fanout          : 5
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.090         51.090          pin: config_inst.cwc_rst_o
+net (fo=1)                              0.437         51.527          net: cwc_jrstn,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ie
+LUT1                x088y117z6          0.097    f    51.624       1  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofb
+net (fo=1)                              0.136         51.760          net: debug_hub_top/U_tap/jrst_buf0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ib
+LUT1                x088y117z6          0.324    f    52.084       2  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofa
+net (fo=1)                              0.212         52.296          net: debug_hub_top/U_tap/jrst_buf1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.imf
+LUT1                x088y118z1          0.212    f    52.508       3  pin: debug_hub_top/U_tap/u3_syn_1.ofa
+net (fo=1)                              0.136         52.644          net: debug_hub_top/U_tap/jrst_buf2,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.ic
+LUT1                x088y118z1          0.150    f    52.794       4  pin: debug_hub_top/U_tap/u3_syn_1.ofb
+net (fo=1)                              0.136         52.930          net: debug_hub_top/U_tap/jrst_buf3,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.imf
+LUT1                x088y118z5          0.212    f    53.142       5  pin: debug_hub_top/U_tap/u7_syn_1.ofa
+net (fo=1)                              0.136         53.278          net: debug_hub_top/U_tap/jrst_buf4,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ic
+LUT1                x088y118z4          0.287    f    53.565       6  pin: debug_hub_top/U_tap/u6_syn_1.ofa
+net (fo=1)                              0.136         53.701          net: debug_hub_top/U_tap/jrst_buf5,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ia
+LUT1                x088y118z4          0.240    r    53.941       7  pin: debug_hub_top/U_tap/u6_syn_1.ofb
+net (fo=1)                              0.136         54.077          net: debug_hub_top/U_tap/jrst_buf6,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.ie
+LUT1                x088y118z5          0.097    f    54.174       8  pin: debug_hub_top/U_tap/u7_syn_1.ofb
+net (fo=1)                              0.136         54.310          net: debug_hub_top/U_tap/jrst_buf7,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.imf
+LUT1                x088y118z2          0.212    f    54.522       9  pin: debug_hub_top/U_tap/u9_syn_1.ofa
+net (fo=1)                              0.136         54.658          net: debug_hub_top/U_tap/jrst_buf8,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.ic
+LUT1                x088y118z2          0.150    f    54.808      10  pin: debug_hub_top/U_tap/u9_syn_1.ofb
+net (fo=5)                              0.650         55.458          net: debug_hub_top/U_tap/jrst_buf9,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_7.asr
+reg                 x104y115z7          0.000    f    55.458               
+--------------------------------------------------------------------  ---------------
+Arrival                                               55.458               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_7.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+recovery                                0.064        100.723               
+clock uncertainty                      -0.160        100.563               
+clock pessimism                         0.000        100.563               
+--------------------------------------------------------------------  ---------------
+Required                                             100.563               
+--------------------------------------------------------------------  ---------------
+Slack                                                 45.105               
+
+Slack               : 45.259ns
+Begin Point         : config_inst.cwc_rst_o (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_tap/rst_reg_syn_5.asr (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : recovery
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 5.304ns (cell 3.071ns (57%), net 2.233ns (43%))
+Clock Skew          : 0.659ns
+Logic Level         : 10 ( LUT1=10 )
+Max Fanout          : 5
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.090         51.090          pin: config_inst.cwc_rst_o
+net (fo=1)                              0.437         51.527          net: cwc_jrstn,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ie
+LUT1                x088y117z6          0.097    f    51.624       1  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofb
+net (fo=1)                              0.136         51.760          net: debug_hub_top/U_tap/jrst_buf0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ib
+LUT1                x088y117z6          0.324    f    52.084       2  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofa
+net (fo=1)                              0.212         52.296          net: debug_hub_top/U_tap/jrst_buf1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.imf
+LUT1                x088y118z1          0.212    f    52.508       3  pin: debug_hub_top/U_tap/u3_syn_1.ofa
+net (fo=1)                              0.136         52.644          net: debug_hub_top/U_tap/jrst_buf2,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.ic
+LUT1                x088y118z1          0.150    f    52.794       4  pin: debug_hub_top/U_tap/u3_syn_1.ofb
+net (fo=1)                              0.136         52.930          net: debug_hub_top/U_tap/jrst_buf3,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.imf
+LUT1                x088y118z5          0.212    f    53.142       5  pin: debug_hub_top/U_tap/u7_syn_1.ofa
+net (fo=1)                              0.136         53.278          net: debug_hub_top/U_tap/jrst_buf4,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ic
+LUT1                x088y118z4          0.287    f    53.565       6  pin: debug_hub_top/U_tap/u6_syn_1.ofa
+net (fo=1)                              0.136         53.701          net: debug_hub_top/U_tap/jrst_buf5,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ia
+LUT1                x088y118z4          0.240    r    53.941       7  pin: debug_hub_top/U_tap/u6_syn_1.ofb
+net (fo=1)                              0.136         54.077          net: debug_hub_top/U_tap/jrst_buf6,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.ie
+LUT1                x088y118z5          0.097    f    54.174       8  pin: debug_hub_top/U_tap/u7_syn_1.ofb
+net (fo=1)                              0.136         54.310          net: debug_hub_top/U_tap/jrst_buf7,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.imf
+LUT1                x088y118z2          0.212    f    54.522       9  pin: debug_hub_top/U_tap/u9_syn_1.ofa
+net (fo=1)                              0.136         54.658          net: debug_hub_top/U_tap/jrst_buf8,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.ic
+LUT1                x088y118z2          0.150    f    54.808      10  pin: debug_hub_top/U_tap/u9_syn_1.ofb
+net (fo=5)                              0.496         55.304          net: debug_hub_top/U_tap/jrst_buf9,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_5.asr
+reg                 x091y107z7          0.000    f    55.304               
+--------------------------------------------------------------------  ---------------
+Arrival                                               55.304               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_5.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+recovery                                0.064        100.723               
+clock uncertainty                      -0.160        100.563               
+clock pessimism                         0.000        100.563               
+--------------------------------------------------------------------  ---------------
+Required                                             100.563               
+--------------------------------------------------------------------  ---------------
+Slack                                                 45.259               
+
+Slack               : 45.294ns
+Begin Point         : config_inst.cwc_rst_o (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_tap/rst_reg_syn_4.asr (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : recovery
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 5.269ns (cell 3.071ns (58%), net 2.198ns (42%))
+Clock Skew          : 0.659ns
+Logic Level         : 10 ( LUT1=10 )
+Max Fanout          : 5
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.090         51.090          pin: config_inst.cwc_rst_o
+net (fo=1)                              0.437         51.527          net: cwc_jrstn,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ie
+LUT1                x088y117z6          0.097    f    51.624       1  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofb
+net (fo=1)                              0.136         51.760          net: debug_hub_top/U_tap/jrst_buf0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ib
+LUT1                x088y117z6          0.324    f    52.084       2  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofa
+net (fo=1)                              0.212         52.296          net: debug_hub_top/U_tap/jrst_buf1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.imf
+LUT1                x088y118z1          0.212    f    52.508       3  pin: debug_hub_top/U_tap/u3_syn_1.ofa
+net (fo=1)                              0.136         52.644          net: debug_hub_top/U_tap/jrst_buf2,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.ic
+LUT1                x088y118z1          0.150    f    52.794       4  pin: debug_hub_top/U_tap/u3_syn_1.ofb
+net (fo=1)                              0.136         52.930          net: debug_hub_top/U_tap/jrst_buf3,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.imf
+LUT1                x088y118z5          0.212    f    53.142       5  pin: debug_hub_top/U_tap/u7_syn_1.ofa
+net (fo=1)                              0.136         53.278          net: debug_hub_top/U_tap/jrst_buf4,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ic
+LUT1                x088y118z4          0.287    f    53.565       6  pin: debug_hub_top/U_tap/u6_syn_1.ofa
+net (fo=1)                              0.136         53.701          net: debug_hub_top/U_tap/jrst_buf5,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ia
+LUT1                x088y118z4          0.240    r    53.941       7  pin: debug_hub_top/U_tap/u6_syn_1.ofb
+net (fo=1)                              0.136         54.077          net: debug_hub_top/U_tap/jrst_buf6,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.ie
+LUT1                x088y118z5          0.097    f    54.174       8  pin: debug_hub_top/U_tap/u7_syn_1.ofb
+net (fo=1)                              0.136         54.310          net: debug_hub_top/U_tap/jrst_buf7,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.imf
+LUT1                x088y118z2          0.212    f    54.522       9  pin: debug_hub_top/U_tap/u9_syn_1.ofa
+net (fo=1)                              0.136         54.658          net: debug_hub_top/U_tap/jrst_buf8,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.ic
+LUT1                x088y118z2          0.150    f    54.808      10  pin: debug_hub_top/U_tap/u9_syn_1.ofb
+net (fo=5)                              0.461         55.269          net: debug_hub_top/U_tap/jrst_buf9,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_4.asr
+reg                 x087y109z6          0.000    f    55.269               
+--------------------------------------------------------------------  ---------------
+Arrival                                               55.269               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_4.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+recovery                                0.064        100.723               
+clock uncertainty                      -0.160        100.563               
+clock pessimism                         0.000        100.563               
+--------------------------------------------------------------------  ---------------
+Required                                             100.563               
+--------------------------------------------------------------------  ---------------
+Slack                                                 45.294               
+
+Slack               : 45.431ns
+Begin Point         : config_inst.cwc_rst_o (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_tap/rst_reg_syn_8.asr (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : recovery
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 5.132ns (cell 3.071ns (59%), net 2.061ns (41%))
+Clock Skew          : 0.659ns
+Logic Level         : 10 ( LUT1=10 )
+Max Fanout          : 5
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.090         51.090          pin: config_inst.cwc_rst_o
+net (fo=1)                              0.437         51.527          net: cwc_jrstn,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ie
+LUT1                x088y117z6          0.097    f    51.624       1  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofb
+net (fo=1)                              0.136         51.760          net: debug_hub_top/U_tap/jrst_buf0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ib
+LUT1                x088y117z6          0.324    f    52.084       2  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofa
+net (fo=1)                              0.212         52.296          net: debug_hub_top/U_tap/jrst_buf1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.imf
+LUT1                x088y118z1          0.212    f    52.508       3  pin: debug_hub_top/U_tap/u3_syn_1.ofa
+net (fo=1)                              0.136         52.644          net: debug_hub_top/U_tap/jrst_buf2,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.ic
+LUT1                x088y118z1          0.150    f    52.794       4  pin: debug_hub_top/U_tap/u3_syn_1.ofb
+net (fo=1)                              0.136         52.930          net: debug_hub_top/U_tap/jrst_buf3,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.imf
+LUT1                x088y118z5          0.212    f    53.142       5  pin: debug_hub_top/U_tap/u7_syn_1.ofa
+net (fo=1)                              0.136         53.278          net: debug_hub_top/U_tap/jrst_buf4,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ic
+LUT1                x088y118z4          0.287    f    53.565       6  pin: debug_hub_top/U_tap/u6_syn_1.ofa
+net (fo=1)                              0.136         53.701          net: debug_hub_top/U_tap/jrst_buf5,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ia
+LUT1                x088y118z4          0.240    r    53.941       7  pin: debug_hub_top/U_tap/u6_syn_1.ofb
+net (fo=1)                              0.136         54.077          net: debug_hub_top/U_tap/jrst_buf6,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.ie
+LUT1                x088y118z5          0.097    f    54.174       8  pin: debug_hub_top/U_tap/u7_syn_1.ofb
+net (fo=1)                              0.136         54.310          net: debug_hub_top/U_tap/jrst_buf7,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.imf
+LUT1                x088y118z2          0.212    f    54.522       9  pin: debug_hub_top/U_tap/u9_syn_1.ofa
+net (fo=1)                              0.136         54.658          net: debug_hub_top/U_tap/jrst_buf8,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.ic
+LUT1                x088y118z2          0.150    f    54.808      10  pin: debug_hub_top/U_tap/u9_syn_1.ofb
+net (fo=5)                              0.324         55.132          net: debug_hub_top/U_tap/jrst_buf9,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_8.asr
+reg                 x087y116z7          0.000    f    55.132               
+--------------------------------------------------------------------  ---------------
+Arrival                                               55.132               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_8.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+recovery                                0.064        100.723               
+clock uncertainty                      -0.160        100.563               
+clock pessimism                         0.000        100.563               
+--------------------------------------------------------------------  ---------------
+Required                                             100.563               
+--------------------------------------------------------------------  ---------------
+Slack                                                 45.431               
+
+Slack               : 45.540ns
+Begin Point         : config_inst.cwc_rst_o (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_tap/rst_reg_syn_6.asr (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : recovery
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 5.023ns (cell 3.071ns (61%), net 1.952ns (39%))
+Clock Skew          : 0.659ns
+Logic Level         : 10 ( LUT1=10 )
+Max Fanout          : 5
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.090         51.090          pin: config_inst.cwc_rst_o
+net (fo=1)                              0.437         51.527          net: cwc_jrstn,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ie
+LUT1                x088y117z6          0.097    f    51.624       1  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofb
+net (fo=1)                              0.136         51.760          net: debug_hub_top/U_tap/jrst_buf0,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_3.ib
+LUT1                x088y117z6          0.324    f    52.084       2  pin: debug_hub_top/U_tap/rst_reg_syn_3.ofa
+net (fo=1)                              0.212         52.296          net: debug_hub_top/U_tap/jrst_buf1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.imf
+LUT1                x088y118z1          0.212    f    52.508       3  pin: debug_hub_top/U_tap/u3_syn_1.ofa
+net (fo=1)                              0.136         52.644          net: debug_hub_top/U_tap/jrst_buf2,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u3_syn_1.ic
+LUT1                x088y118z1          0.150    f    52.794       4  pin: debug_hub_top/U_tap/u3_syn_1.ofb
+net (fo=1)                              0.136         52.930          net: debug_hub_top/U_tap/jrst_buf3,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.imf
+LUT1                x088y118z5          0.212    f    53.142       5  pin: debug_hub_top/U_tap/u7_syn_1.ofa
+net (fo=1)                              0.136         53.278          net: debug_hub_top/U_tap/jrst_buf4,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ic
+LUT1                x088y118z4          0.287    f    53.565       6  pin: debug_hub_top/U_tap/u6_syn_1.ofa
+net (fo=1)                              0.136         53.701          net: debug_hub_top/U_tap/jrst_buf5,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u6_syn_1.ia
+LUT1                x088y118z4          0.240    r    53.941       7  pin: debug_hub_top/U_tap/u6_syn_1.ofb
+net (fo=1)                              0.136         54.077          net: debug_hub_top/U_tap/jrst_buf6,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u7_syn_1.ie
+LUT1                x088y118z5          0.097    f    54.174       8  pin: debug_hub_top/U_tap/u7_syn_1.ofb
+net (fo=1)                              0.136         54.310          net: debug_hub_top/U_tap/jrst_buf7,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.imf
+LUT1                x088y118z2          0.212    f    54.522       9  pin: debug_hub_top/U_tap/u9_syn_1.ofa
+net (fo=1)                              0.136         54.658          net: debug_hub_top/U_tap/jrst_buf8,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/u9_syn_1.ic
+LUT1                x088y118z2          0.150    f    54.808      10  pin: debug_hub_top/U_tap/u9_syn_1.ofb
+net (fo=5)                              0.215         55.023          net: debug_hub_top/U_tap/jrst_buf9,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_6.asr
+reg                 x088y117z5          0.000    f    55.023               
+--------------------------------------------------------------------  ---------------
+Arrival                                               55.023               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_tap/rst_reg_syn_6.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+recovery                                0.064        100.723               
+clock uncertainty                      -0.160        100.563               
+clock pessimism                         0.000        100.563               
+--------------------------------------------------------------------  ---------------
+Required                                             100.563               
+--------------------------------------------------------------------  ---------------
+Slack                                                 45.540               
+
+Slack               : 47.353ns
+Begin Point         : config_inst.cwc_scanen_o[1] (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/stat_shift_reg[3]_syn_2.cea (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 3.078ns (cell 1.706ns (55%), net 1.372ns (45%))
+Clock Skew          : 0.659ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 26
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.224         51.224          pin: config_inst.cwc_scanen_o[1]
+net (fo=26)                             0.329         51.553          net: cwc_jscan1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ib
+LUT2                x092y116z3          0.242    r    51.795       1  pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ofb
+net (fo=2)                              0.318         52.113          net: debug_hub_top/U_0_register/shift_1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/mux8_syn_201.ia
+LUT5                x092y113z3          0.240    r    52.353       2  pin: debug_hub_top/U_0_register/mux8_syn_201.ofb
+net (fo=24)                             0.725         53.078          net: debug_hub_top/U_0_register/mux8_syn_2[23],  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[3]_syn_2.cea
+reg                 x107y111z2          0.000    f    53.078               
+--------------------------------------------------------------------  ---------------
+Arrival                                               53.078               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[3]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 47.353               
+
+Slack               : 47.353ns
+Begin Point         : config_inst.cwc_scanen_o[1] (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/stat_shift_reg[3]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 3.078ns (cell 1.706ns (55%), net 1.372ns (45%))
+Clock Skew          : 0.659ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 26
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.224         51.224          pin: config_inst.cwc_scanen_o[1]
+net (fo=26)                             0.329         51.553          net: cwc_jscan1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ib
+LUT2                x092y116z3          0.242    r    51.795       1  pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ofb
+net (fo=2)                              0.318         52.113          net: debug_hub_top/U_0_register/shift_1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/mux8_syn_201.ia
+LUT5                x092y113z3          0.240    r    52.353       2  pin: debug_hub_top/U_0_register/mux8_syn_201.ofb
+net (fo=24)                             0.725         53.078          net: debug_hub_top/U_0_register/mux8_syn_2[23],  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[3]_syn_2.ceb
+reg                 x107y111z2          0.000    f    53.078               
+--------------------------------------------------------------------  ---------------
+Arrival                                               53.078               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[3]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 47.353               
+
+Slack               : 47.353ns
+Begin Point         : config_inst.cwc_scanen_o[1] (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/stat_shift_reg[4]_syn_2.cea (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 3.078ns (cell 1.706ns (55%), net 1.372ns (45%))
+Clock Skew          : 0.659ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 26
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.224         51.224          pin: config_inst.cwc_scanen_o[1]
+net (fo=26)                             0.329         51.553          net: cwc_jscan1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ib
+LUT2                x092y116z3          0.242    r    51.795       1  pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ofb
+net (fo=2)                              0.318         52.113          net: debug_hub_top/U_0_register/shift_1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/mux8_syn_201.ia
+LUT5                x092y113z3          0.240    r    52.353       2  pin: debug_hub_top/U_0_register/mux8_syn_201.ofb
+net (fo=24)                             0.725         53.078          net: debug_hub_top/U_0_register/mux8_syn_2[23],  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[4]_syn_2.cea
+reg                 x107y111z3          0.000    f    53.078               
+--------------------------------------------------------------------  ---------------
+Arrival                                               53.078               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[4]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 47.353               
+
+Slack               : 47.353ns
+Begin Point         : config_inst.cwc_scanen_o[1] (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/stat_shift_reg[4]_syn_2.ceb (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 3.078ns (cell 1.706ns (55%), net 1.372ns (45%))
+Clock Skew          : 0.659ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 26
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.224         51.224          pin: config_inst.cwc_scanen_o[1]
+net (fo=26)                             0.329         51.553          net: cwc_jscan1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ib
+LUT2                x092y116z3          0.242    r    51.795       1  pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ofb
+net (fo=2)                              0.318         52.113          net: debug_hub_top/U_0_register/shift_1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/mux8_syn_201.ia
+LUT5                x092y113z3          0.240    r    52.353       2  pin: debug_hub_top/U_0_register/mux8_syn_201.ofb
+net (fo=24)                             0.725         53.078          net: debug_hub_top/U_0_register/mux8_syn_2[23],  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[4]_syn_2.ceb
+reg                 x107y111z3          0.000    f    53.078               
+--------------------------------------------------------------------  ---------------
+Arrival                                               53.078               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[4]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 47.353               
+
+Slack               : 47.353ns
+Begin Point         : config_inst.cwc_scanen_o[1] (falling edge triggered by clock config_inst.tck_i  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+End Point           : debug_hub_top/U_0_register/stat_shift_reg[8]_syn_2.cea (rising edge triggered by clock config_inst.cwc_tck_o  { rise@0.000000ns  fall@50.000000ns  period=100.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 50.000ns { config_inst.cwc_tck_o rising@100.000ns - config_inst.tck_i falling@50.000ns }
+Data Path Delay     : 3.078ns (cell 1.706ns (55%), net 1.372ns (45%))
+Clock Skew          : 0.659ns
+Logic Level         : 2 ( LUT5=1  LUT2=1 )
+Max Fanout          : 26
+Clock Uncertainty   : 0.160ns (sdc uncertainty: 0.000ns, default uncertainty: 0.160ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+launch edge                            50.000    f    50.000               
+--------------------------------------------------------------------  ---------------
+input (hard ip)     x093y119            1.224         51.224          pin: config_inst.cwc_scanen_o[1]
+net (fo=26)                             0.329         51.553          net: cwc_jscan1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ib
+LUT2                x092y116z3          0.242    r    51.795       1  pin: debug_hub_top/U_0_register/stat_sync_reg[2]_syn_2.ofb
+net (fo=2)                              0.318         52.113          net: debug_hub_top/U_0_register/shift_1,  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/mux8_syn_201.ia
+LUT5                x092y113z3          0.240    r    52.353       2  pin: debug_hub_top/U_0_register/mux8_syn_201.ofb
+net (fo=24)                             0.725         53.078          net: debug_hub_top/U_0_register/mux8_syn_2[23],  F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/apm/apm_cwc\apm_debughub.sv(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[8]_syn_2.cea
+reg                 x107y111z0          0.000    f    53.078               
+--------------------------------------------------------------------  ---------------
+Arrival                                               53.078               
+
+source latency                          0.000          0.000               
+CONFIG              x093y119            0.000          0.000          pin: config_inst.tck_i
+hierarchy                               0.659          0.659          pin: config_inst.cwc_tck_o
+net (fo=1)                              0.000          0.659          net: cwc_jtck,  NOFILE(0)
+                                                                      pin: cwc_jtck_created_gclkinst.clkin[0]
+GCLK                x079y059z17         0.000          0.659          pin: cwc_jtck_created_gclkinst.clkout
+net (fo=222)                            0.000          0.659          net: cwc_jtck_syn_1,  NOFILE(0)
+                                                                      pin: debug_hub_top/U_0_register/stat_shift_reg[8]_syn_2.clk
+capture edge                          100.000    r   100.659               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.068        100.591               
+clock uncertainty                      -0.160        100.431               
+clock pessimism                         0.000        100.431               
+--------------------------------------------------------------------  ---------------
+Required                                             100.431               
+--------------------------------------------------------------------  ---------------
+Slack                                                 47.353               
+
+
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+
+
+

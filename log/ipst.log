@@ -1,0 +1,19 @@
+#[INFO] IpTool V2026.01 (APP main), Windows 64bit (Release), Build 189136 2026/01/26, 17:45:21 Jan 26 2026 on WIN10-204
+#[INFO] Run at Fri Jul 17 16:38:13 2026
+
+#[INFO] The Tool Ip instance xml path: F:/Anlogicspace/caiyang/al_ip/ADC_CORE/ADC_CORE.xml
+#[INFO] Load instance data success from F:/Anlogicspace/caiyang/al_ip/ADC_CORE
+#[INFO] Load Catalog data success for IP Name ADCF9F0D0P0
+#[INFO] Load Component data success from F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/depot/ADCF9F0D0P0_1.0
+#[ERROR] The F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/ip/depot/ADCF9F0D0P0_1.0 not exist upgrade.tcl
+#[INFO] ADC_CORE >> Instance Version:1.0.0 Recommend Version:1.0.0
+ipst_gui_select_dialog IP_Status
+ipst_gui_click_tree_item IP_Status ReportBrowser.IpStReportTree 0 2
+ipst_gui_click_tree_item IP_Status ReportBrowser.IpStReportTree 0 0
+ipst_gui_double_click_tree_item IP_Status ReportBrowser.IpStReportTree 0 0
+ipst_gui_click_tree_item IP_Status ReportBrowser.IpStReportTree 0 2
+ipst_gui_double_click_tree_item IP_Status ReportBrowser.IpStReportTree 0 2
+ipst_gui_click_tree_item IP_Status ReportBrowser.IpStReportTree 0 2
+ipst_gui_tree_item_popup_menu IP_Status ReportBrowser.IpStReportTree
+ipst_gui_close_popup_menu
+ipst_gui_close_dialog IP_Status

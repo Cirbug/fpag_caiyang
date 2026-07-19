@@ -1,0 +1,554 @@
+Created by          : Tang Dynasty v6.2.190657
+                    : Copyright (c) 2012-2026 Anlogic Inc.
+Generated           : Fri Jul 17 16:54:07 2026
+
+Top Model           : adc_sample_top
+Device              : DR1M90GEG400
+Speed               : 2
+STA coverage        : 90.73%
+Constraint File     : F:/Anlogicspace/caiyang/constrains/adc_sample.sdc;
+Confidence          : Synthesized
+Check Corner        : Both (Slow and Fast)
+CRPR Enabled        : Yes
+Report Scheme       : 10 end point(s) per path group, 1 path(s) per end point
+
+
+Check Status
+-------------
+
+Corner   | Max      Min     
+------------------------------------
+Slow     | yes      yes     
+Fast     | yes      yes     
+
+
+Timing Status
+--------------------
+	SWNS: 337.412ns, STNS: 0.000ns
+	HWNS: 0.000ns, HTNS: 0.000ns
+	Period Check WNS: 0.000ns
+
+
+Clock Summary
+--------------------
+
+       Clock-Id:       C-Freq       Fanout   Clock-Name
+--------------------------------------------------------------------------------
+           clk0:        2.941           33   adc_pl_clk
+--------------------------------------------------------------------------------
+
+       Name            Type         Rise(ns)   Fall(ns)          C-Period(ns)     C-Freq(MHz)          R-Period(ns)     R-Freq(MHz)         SWNS(ns)   STNS(ns)         HWNS(ns)   HTNS(ns)         Skew(ns)           Fanout        Max-Level        CC-From    CC-To
+       clk0           local            0.000    170.000               340.000           2.941                 2.588         386.399          337.412      0.000            0.000      0.000            0.000               33                2             no       no
+
+Notes
+----------
+C-Period  :  constraint period
+C-Freq    :  constraint freq
+R-Period  :  report min period
+R-Freq    :  report fmax
+CC-From   :  has path(s) from cross-domain clock
+CC-To     :  has path(s) to cross-domain clock
+
+
+*   Clock R-Period data only takes intra-clock timing. SWNS/STNS/HWNS/HTNS take both intra-clock and inter-clock timing.
+*   If there is mismatch between R-Period and SWNS, check inter-clock timing of this clock as capture clock.
+*   SWNS/STNS/HWNS/HTNS of timing exception (SMCP/SMD) only counted in global Timing Status, not counted in Clock Summary.
+
+Intra clock domain timing
+--------------------------------------------------
+
+----------------------------------------------------------------------------------------------------
+Path Group     :     adc_pl_clk -> adc_pl_clk
+Type           :     Self
+From Clock     :     adc_pl_clk
+To Clock       :     adc_pl_clk
+Min Period     :     2.588ns
+Fmax           :     386.399MHz
+
+Statistics:
+Max            : SWNS    337.412ns, STNS      0.000ns,         0 Viol Endpoints,        43 Total Endpoints,       245 Paths Analyzed
+Min            : HWNS      0.000ns, HTNS      0.000ns,         0 Viol Endpoints,         0 Total Endpoints,         0 Paths Analyzed
+----------------------------------------------------------------------------------------------------
+
+Max Paths
+----------------------------------------------------------------------------------------------------
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[0].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[0].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[0].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[1].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[1].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[1].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[2].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[2].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[2].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[3].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[3].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[3].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[4].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[4].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[4].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[5].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[5].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[5].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[6].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[6].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[6].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[7].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[7].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[7].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[8].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[8].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[8].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+Slack               : 337.412ns
+Begin Point         : startup_count_reg[6].clk (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+End Point           : adc_data_reg[9].ce (rising edge triggered by clock adc_pl_clk  { rise@0.000000ns  fall@170.000000ns  period=340.000000 })
+Check Type          : setup
+Process             : slow
+Budget              : 340.000ns { adc_pl_clk rising@340.000ns - adc_pl_clk rising@0.000ns }
+Data Path Delay     : 2.529ns (cell 0.631ns (24%), net 1.898ns (76%))
+Clock Skew          : 0.000ns
+Logic Level         : 2 ( LUT5=1  LUT4=1 )
+Max Fanout          : 12
+Clock Uncertainty   : 0.000ns (sdc uncertainty: 0.000ns, default uncertainty: 0.000ns)
+
+Delay Type          Location             Incr           Path   Level  Netlist Info
+--------------------------------------------------------------------  ---------------
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: startup_count_reg[6].clk
+launch edge                             0.000    r     0.000               
+--------------------------------------------------------------------  ---------------
+SEQ (clk2q)                             0.151    f     0.151          pin: startup_count_reg[6].q
+net (fo=5)                              0.588          0.739          net: startup_count[6],  ../../hdl/adc_sample_top.v(28)
+                                                                      pin: conversion_state_reg[0]_syn_3.c
+LUT4                                    0.240    r     0.979       1  pin: conversion_state_reg[0]_syn_3.o
+net (fo=5)                              0.588          1.567          net: conversion_state_reg[0]_syn_4,  ../../hdl/adc_sample_top.v(96)
+                                                                      pin: mux10_syn_49.a
+LUT5                                    0.240    r     1.807       2  pin: mux10_syn_49.o
+net (fo=12)                             0.722          2.529          net: mux10_syn_14,  ../../hdl/adc_sample_top.v(105)
+                                                                      pin: adc_data_reg[9].ce
+SEQ (reg)                               0.000    f     2.529               
+--------------------------------------------------------------------  ---------------
+Arrival                                                2.529               
+
+source latency                          0.000          0.000               
+OSCDIV                                  0.000          0.000          pin: u_adc_oscdiv.osc_clk
+net (fo=33)                             0.000          0.000          net: u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk,  ../../al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(95)
+                                                                      pin: adc_data_reg[9].clk
+capture edge                          340.000    r   340.000               
+--------------------------------------------------------------------  ---------------
+setup                                  -0.059        339.941               
+clock uncertainty                       0.000        339.941               
+clock pessimism                         0.000        339.941               
+--------------------------------------------------------------------  ---------------
+Required                                             339.941               
+--------------------------------------------------------------------  ---------------
+Slack                                                337.412               
+
+
+
+Min Paths
+----------------------------------------------------------------------------------------------------
+
+Inter clock domain timing
+--------------------------------------------------
+
+IP timing
+--------------------------------------------------

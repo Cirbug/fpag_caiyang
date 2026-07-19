@@ -1,0 +1,3 @@
+`define PARALLEL_ADC_CORE
+`define PIB_ADC_CORE
+`define PL_CLK_ADC_CORE

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HMAC is: edca3c9e26a3cf68f6dc613838552272adb24df0c930d4c0ac7859e8b99d0e13 -->
+<All_Bram_Infos>
+    <Ucode>11010011</Ucode>
+    <AL_PHY_ERAM>
+        <INST_1>
+            <rid>0X00000A50</rid>
+            <wid>0X00000A50</wid>
+            <is_debuggable>y</is_debuggable>
+            <is_initialize>y</is_initialize>
+            <model_type>AL_PHY_ERAM</model_type>
+            <name>auto_created_cwc1/wrapper_cwc_top/U_cwc_ram/ramread0_syn_9</name>
+            <width_a>20</width_a>
+            <width_b>20</width_b>
+            <logic_name>auto_created_cwc1/wrapper_cwc_top/U_cwc_ram/ramread0_syn_8</logic_name>
+            <logic_width>15</logic_width>
+            <logic_depth>1024</logic_depth>
+            <sub_bid_info>
+                <address_offset>0</address_offset>
+                <data_offset>0</data_offset>
+                <depth>1024</depth>
+                <width>15</width>
+                <num_section>1</num_section>
+                <section_size>15</section_size>
+                <width_per_section>15</width_per_section>
+                <bytes_in_per_section>1</bytes_in_per_section>
+                <working_mode>
+                    <address_step>1</address_step>
+                    <depth>1024</depth>
+                    <mode_type>161</mode_type>
+                    <width>20</width>
+                    <num_byte>2</num_byte>
+                    <ecc>0</ecc>
+                </working_mode>
+            </sub_bid_info>
+        </INST_1>
+    </AL_PHY_ERAM>
+</All_Bram_Infos>

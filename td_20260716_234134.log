@@ -1,0 +1,57 @@
+============================================================
+   Tang Dynasty, V6.2.190657
+   Copyright (c) 2012-2026 Anlogic Inc.
+   Executable = F:/AnlogicFpga/TD_Release_2026.1_6.2.190.657/bin/td_commands_prompt.exe
+   Built at =   17:31:49 Jan 14 2026
+   Run by =     CodexSandboxOffline
+   Run Date =   Thu Jul 16 23:41:34 2026
+
+   Run on =     CIRBUG
+============================================================
+RUN-1002 : start command "open_project ./adc_sample_verify.al"
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v
+HDL-1007 : undeclared symbol 'adc_vauxp0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(177)
+HDL-1007 : undeclared symbol 'adc_vauxn0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(178)
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/ADC_CORE.v
+HDL-1007 : analyze verilog file hdl/adc_sample_top.v
+PRJ-1401 : Successfully analyzed 3 source files.
+RUN-1002 : start command "open_run syn_1"
+PRJ-8808 ERROR: Open run syn_1 failed.
+PRJ-8808 ERROR: Open run syn_1 failed.
+

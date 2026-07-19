@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HMAC is: 1ca89a5c2f7d4e454a6f3b12ef9ff5af3197410e1a57d775bcf3c5946eeb2ea9 -->
+<chipwatcher version="3.040000" project_name="caiyang" chip_name="DR1M90GEG400">
+	<watcher_nodes>
+		<net name="adc_busy_debug" clock="u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk" inst="auto_created_cwc1" type="MARK_DEBUG_PROBE" is_enabled="yes" const="false" trig="enable" data="enable"/>
+		<net name="adc_eoc_debug" clock="u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk" inst="auto_created_cwc1" type="MARK_DEBUG_PROBE" is_enabled="yes" const="false" trig="enable" data="enable"/>
+		<net name="adc_soc" clock="u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk" inst="auto_created_cwc1" type="MARK_DEBUG_PROBE" is_enabled="yes" const="false" trig="enable" data="enable"/>
+		<bus name="adc_data[11:0]" clock="u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk" inst="auto_created_cwc1" type="MARK_DEBUG_PROBE" is_enabled="yes">
+			<net name="adc_data[11]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[10]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[9]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[8]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[7]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[6]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[5]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[4]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[3]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[2]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[1]" const="false" data="enable" trig="enable"/>
+			<net name="adc_data[0]" const="false" data="enable" trig="enable"/>
+		</bus>
+		<bus name="conversion_state[1:0]" clock="u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk" inst="auto_created_cwc1" type="MARK_DEBUG_PROBE" is_enabled="yes">
+			<net name="conversion_state[1]" const="false" data="enable" trig="enable"/>
+			<net name="conversion_state[0]" const="false" data="enable" trig="enable"/>
+		</bus>
+	</watcher_nodes>
+	<instance name="auto_created_cwc1" id="0" ipgen="false" inst_enable="true">
+		<clock clk_name="u_ADC_CORE/DR1_ADC_Inst/adc_pl_clk" clk_peroid="340ns"/>
+		<config bram_name="auto_created_cwc1/wrapper_cwc_top/U_cwc_ram" debughub_name="" input_pipe_num="0" output_pipe_num="0" pwr_on_trigger="disable" capture_mode="disable" sample_depth="1024"/>
+		<signal_vec>
+			<watcher_nodes>
+				<net name="adc_busy_debug" cond="any" capture_cond="any"/>
+				<net name="adc_eoc_debug" cond="any" capture_cond="any"/>
+				<net name="adc_soc" cond="any" capture_cond="any"/>
+				<bus name="adc_data[11:0]" op="dont_care" capture_op="dont_care">
+					<net name="adc_data[11]" cond="low" capture_cond="low"/>
+					<net name="adc_data[10]" cond="low" capture_cond="low"/>
+					<net name="adc_data[9]" cond="low" capture_cond="low"/>
+					<net name="adc_data[8]" cond="low" capture_cond="low"/>
+					<net name="adc_data[7]" cond="low" capture_cond="low"/>
+					<net name="adc_data[6]" cond="low" capture_cond="low"/>
+					<net name="adc_data[5]" cond="low" capture_cond="low"/>
+					<net name="adc_data[4]" cond="low" capture_cond="low"/>
+					<net name="adc_data[3]" cond="low" capture_cond="low"/>
+					<net name="adc_data[2]" cond="low" capture_cond="low"/>
+					<net name="adc_data[1]" cond="low" capture_cond="low"/>
+					<net name="adc_data[0]" cond="low" capture_cond="low"/>
+				</bus>
+				<bus name="conversion_state[1:0]" op="dont_care" capture_op="dont_care">
+					<net name="conversion_state[1]" cond="low" capture_cond="low"/>
+					<net name="conversion_state[0]" cond="low" capture_cond="low"/>
+				</bus>
+			</watcher_nodes>
+		</signal_vec>
+		<trigger name="auto_created_cwc1_trigger" position="127" window_num="1" window_depth="1024">
+			<condition level="1" enabled="yes" type="basic_and" capture_type="basic_and"/>
+		</trigger>
+		<logic_eram name="auto_created_cwc1/wrapper_cwc_top/U_cwc_ram" width="17" depth="1024">
+			<phy_eram name="auto_created_cwc1/wrapper_cwc_top/U_cwc_ram/ramread0_syn_9" wid="0X00000c4f" rid="0X00000c4f" model_type="AL_PHY_ERAM" width_a="20" width_b="20" debuggable="enable" initialized="enable" width="17" depth="1024" address_offset="0" data_offset="0" address_step="1" num_section="1" section_size="17" width_per_section="17" bytes_in_per_section="1" working_mode_depth="1024" working_mode_width="20" working_mode_ecc="disable" working_mode_num_byte="2" working_mode_super_wide="disable"/>
+		</logic_eram>
+	</instance>
+</chipwatcher>

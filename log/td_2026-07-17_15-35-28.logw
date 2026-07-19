@@ -1,0 +1,12 @@
+PRG-8000 ERROR: host cast error: bad lexical cast: source type value could not be interpreted as target, using default: 5555
+USR-6113 CRITICAL-WARNING: Timing analysis risk for (DR1_PHY_ADC) u_ADC_CORE/DR1_ADC_Inst/DR1_PHY_ADC_inst: clock pin(s) ADC_PL_CLK0,GEN_ADC,U_config_rtl_U_ADC_PL_U_ADC_IP_CORE_clk_eoc is(are) not driven by any clock. 
+Please check sdc and define clock on up stream IO, PLL or any other valid clock sources. 
+Add 'derive_clocks' to sdc if it is driven by a PLL. 
+If it comes from inside hard macro, please check if ip configuration is right, make sure use IPGen and tool will do it all. 
+Contact technical support if everything is right.
+PRG-8000 ERROR: Connect server failed.
+PRG-8000 ERROR: Connect server failed.
+GUI-5005 WARNING: Unknown file icon ...
+GUI-5005 WARNING: Unknown file icon ...
+PRG-8000 ERROR: host cast error: bad lexical cast: source type value could not be interpreted as target, using default: 5555
+GUI-8501 ERROR: Code verification failed. The bit file does not match with chipwatcher design.

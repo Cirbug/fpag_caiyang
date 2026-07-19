@@ -1,0 +1,244 @@
+ARC-1001 : Device Initialization.
+ARC-1001 : --------------------------------------------------------
+ARC-1001 :           OPTION          |      IO       |   SETTING   
+ARC-1001 : --------------------------------------------------------
+ARC-1001 :   non_jtag_persist(none)  |    35 IOs     |    gpio    
+ARC-1001 :            jtag           |  F9/J6/G6/F6  |  dedicate  
+ARC-1001 : --------------------------------------------------------
+RUN-1003 : finish command "import_device dr1_90.db -package DR1M90GEG400 -speed 2" in  4.111120s wall, 3.593750s user + 0.671875s system = 4.265625s CPU (103.8%)
+
+RUN-1004 : used memory is 567 MB, reserved memory is 491 MB, peak memory is 1253 MB
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-5007 WARNING: could not find top-level module/unit; aborting hierarchy tree creation
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v
+HDL-1007 : undeclared symbol 'adc_vauxp0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(177)
+HDL-1007 : undeclared symbol 'adc_vauxn0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(178)
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/ADC_CORE.v
+GUI-5005 WARNING: Unknown file icon ...
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v
+HDL-1007 : undeclared symbol 'adc_vauxp0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(177)
+HDL-1007 : undeclared symbol 'adc_vauxn0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(178)
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/ADC_CORE.v
+HDL-1007 : analyze verilog file hdl/adc_sample_top.v
+PRJ-1409 : launch_runs syn_1 phy_1  -jobs 6.
+RUN-1002 : start command "save_best_bits"
+PRJ-1424 : The implemented result of phy_1 is saved as best result.
+RUN-1002 : start command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db"
+RUN-1001 : Importing database generated by Tang Dynasty, V6.2.190657.
+RUN-1001 : Database version number 46207
+RUN-1001 : Import flow parameters
+RUN-1001 : Import netlist
+RUN-1001 : Constructing routing connections ...
+PHY-1001 : End build routing graph; 10.213921s wall, 21.484375s user + 1.109375s system = 22.593750s CPU (221.2%)
+
+RUN-1001 : Import phy database
+RUN-1001 : Import IO constraints
+RUN-1001 : Import Inst constraints
+RUN-1001 : Import ChipWatcher
+RUN-1001 : Import design success TD_VERSION=6.2.190657 , DB_VERSION=46207
+RUN-1003 : finish command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db" in  10.583982s wall, 21.812500s user + 1.203125s system = 23.015625s CPU (217.5%)
+
+RUN-1004 : used memory is 894 MB, reserved memory is 1102 MB, peak memory is 1253 MB
+PRJ-1412 : reset_run syn_1 phy_1.
+PRJ-1409 : launch_runs syn_1 phy_1  -jobs 6.
+RUN-1002 : start command "save_best_bits"
+PRJ-1424 : The implemented result of phy_1 is saved as best result.
+RUN-1002 : start command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db"
+RUN-1001 : Importing database generated by Tang Dynasty, V6.2.190657.
+RUN-1001 : Database version number 46207
+RUN-1001 : Import flow parameters
+RUN-1001 : Import netlist
+RUN-1001 : Constructing routing connections ...
+PHY-1001 : End build routing graph; 3.799745s wall, 15.734375s user + 0.359375s system = 16.093750s CPU (423.5%)
+
+RUN-1001 : Import phy database
+RUN-1001 : Import IO constraints
+RUN-1001 : Import Inst constraints
+RUN-1001 : Import ChipWatcher
+RUN-1001 : Import design success TD_VERSION=6.2.190657 , DB_VERSION=46207
+RUN-1003 : finish command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db" in  4.159950s wall, 16.109375s user + 0.437500s system = 16.546875s CPU (397.8%)
+
+RUN-1004 : used memory is 911 MB, reserved memory is 1112 MB, peak memory is 1253 MB
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v
+HDL-1007 : undeclared symbol 'adc_vauxp0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(177)
+HDL-1007 : undeclared symbol 'adc_vauxn0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(178)
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/ADC_CORE.v
+HDL-1007 : analyze verilog file hdl/adc_sample_top.v
+PRJ-1412 : reset_run syn_1 phy_1.
+PRJ-1409 : launch_runs syn_1 phy_1  -jobs 6.
+RUN-1002 : start command "save_best_bits"
+PRJ-1424 : The implemented result of phy_1 is saved as best result.
+RUN-1002 : start command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db"
+RUN-1001 : Importing database generated by Tang Dynasty, V6.2.190657.
+RUN-1001 : Database version number 46207
+RUN-1001 : Import flow parameters
+RUN-1001 : Import netlist
+RUN-1001 : Constructing routing connections ...
+PHY-1001 : End build routing graph; 5.246262s wall, 17.078125s user + 0.562500s system = 17.640625s CPU (336.3%)
+
+RUN-1001 : Import phy database
+RUN-1001 : Import timing constraints
+RUN-1001 : Import IO constraints
+RUN-1001 : Import Inst constraints
+RUN-1001 : Import ChipWatcher
+RUN-1001 : Import design success TD_VERSION=6.2.190657 , DB_VERSION=46207
+RUN-1003 : finish command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db" in  5.701323s wall, 17.500000s user + 0.593750s system = 18.093750s CPU (317.4%)
+
+RUN-1004 : used memory is 914 MB, reserved memory is 1119 MB, peak memory is 1253 MB
+RUN-1002 : start command "commit_param -step design"
+RUN-1001 : Print Global Property
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   Parameters   |  Settings  |  Default Values  |  Note  
+RUN-1001 : --------------------------------------------------------
+RUN-1001 :   enable_seed  |    off     |       off        |        
+RUN-1001 :     message    |  standard  |     standard     |        
+RUN-1001 :   qor_monitor  |     on     |        on        |        
+RUN-1001 :   syn_ip_flow  |    off     |       off        |        
+RUN-1001 :     thread     |    auto    |       auto       |        
+RUN-1001 : --------------------------------------------------------
+RUN-1001 : Print Design Property
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :       Parameters       |  Settings  |  Default Values  |  Note  
+RUN-1001 : ----------------------------------------------------------------
+RUN-1001 :   default_reg_initial  |    auto    |       auto       |        
+RUN-1001 :    hdl_warning_level   |   normal   |      normal      |        
+RUN-1001 : ----------------------------------------------------------------
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v
+HDL-1007 : undeclared symbol 'adc_vauxp0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(177)
+HDL-1007 : undeclared symbol 'adc_vauxn0', assumed default net type 'wire' in al_ip/ADC_CORE/RTL/DR1_ADC_ADC_CORE.v(178)
+HDL-1007 : analyze verilog file al_ip/ADC_CORE/ADC_CORE.v
+HDL-1007 : analyze verilog file hdl/adc_sample_top.v
+PRJ-1412 : reset_run syn_1 phy_1.
+PRJ-1409 : launch_runs syn_1 phy_1  -jobs 6.
+RUN-1002 : start command "save_best_bits"
+PRJ-1424 : The implemented result of phy_1 is saved as best result.
+RUN-1002 : start command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db"
+RUN-1001 : Importing database generated by Tang Dynasty, V6.2.190657.
+RUN-1001 : Database version number 46207
+RUN-1001 : Import flow parameters
+RUN-1001 : Import netlist
+RUN-1001 : Constructing routing connections ...
+PHY-1001 : End build routing graph; 4.898961s wall, 16.562500s user + 0.531250s system = 17.093750s CPU (348.9%)
+
+RUN-1001 : Import phy database
+RUN-1001 : Import timing constraints
+RUN-1001 : Import IO constraints
+RUN-1001 : Import Inst constraints
+RUN-1001 : Import ChipWatcher
+RUN-1001 : Import design success TD_VERSION=6.2.190657 , DB_VERSION=46207
+RUN-1003 : finish command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db" in  5.295019s wall, 16.921875s user + 0.609375s system = 17.531250s CPU (331.1%)
+
+RUN-1004 : used memory is 856 MB, reserved memory is 1126 MB, peak memory is 1253 MB
+PRJ-1412 : reset_run syn_1 phy_1.
+PRJ-1409 : launch_runs syn_1 phy_1  -jobs 6.
+RUN-1002 : start command "save_best_bits"
+PRJ-1424 : The implemented result of phy_1 is saved as best result.
+RUN-1002 : start command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db"
+RUN-1001 : Importing database generated by Tang Dynasty, V6.2.190657.
+RUN-1001 : Database version number 46207
+RUN-1001 : Import flow parameters
+RUN-1001 : Import netlist
+RUN-1001 : Constructing routing connections ...
+PHY-1001 : End build routing graph; 4.104408s wall, 15.468750s user + 0.437500s system = 15.906250s CPU (387.5%)
+
+RUN-1001 : Import phy database
+RUN-1001 : Import timing constraints
+RUN-1001 : Import IO constraints
+RUN-1001 : Import Inst constraints
+RUN-1001 : Import ChipWatcher
+RUN-1001 : Import design success TD_VERSION=6.2.190657 , DB_VERSION=46207
+RUN-1003 : finish command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db" in  4.470478s wall, 15.765625s user + 0.593750s system = 16.359375s CPU (365.9%)
+
+RUN-1004 : used memory is 858 MB, reserved memory is 1129 MB, peak memory is 1253 MB
+PRJ-1412 : reset_run syn_1 phy_1.
+PRJ-1409 : launch_runs syn_1 phy_1  -jobs 6.
+RUN-1002 : start command "save_best_bits"
+PRJ-1424 : The implemented result of phy_1 is saved as best result.
+RUN-1002 : start command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db"
+RUN-1001 : Importing database generated by Tang Dynasty, V6.2.190657.
+RUN-1001 : Database version number 46207
+RUN-1001 : Import flow parameters
+RUN-1001 : Import netlist
+RUN-1001 : Constructing routing connections ...
+PHY-1001 : End build routing graph; 6.245524s wall, 17.484375s user + 0.687500s system = 18.171875s CPU (291.0%)
+
+RUN-1001 : Import phy database
+RUN-1001 : Import timing constraints
+RUN-1001 : Import IO constraints
+RUN-1001 : Import Inst constraints
+RUN-1001 : Import ChipWatcher
+RUN-1001 : Import design success TD_VERSION=6.2.190657 , DB_VERSION=46207
+RUN-1003 : finish command "import_db F:/Anlogicspace/caiyang/caiyang_Runs/phy_1/caiyang_pr.db" in  6.773845s wall, 17.875000s user + 0.828125s system = 18.703125s CPU (276.1%)
+
+RUN-1004 : used memory is 851 MB, reserved memory is 1130 MB, peak memory is 1253 MB

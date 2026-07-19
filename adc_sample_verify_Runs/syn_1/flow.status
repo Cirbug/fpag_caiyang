@@ -1,0 +1,22 @@
+Location         : F:\Anlogicspace\caiyang\adc_sample_verify_Runs\syn_1
+Running with     : Tang Dynasty v6.2.190657
+                   Copyright (c) 2012-2026 Anlogic Inc.
+Top Model        : adc_sample_top
+Device           : DR1M90GEG400
+Speed            : 2
+
+Timing Mode      : basic
+Setup            : WNS  1239ps  TNS        0ps  NUM_FEPS     0
+Hold             : WNS 2147483647ps  TNS        0ps  NUM_FEPS     0
+
+Flow Statistics  :
+--------------------------------------------------------------------------------------------------
+     command     |  #calls  |  wall time  |  cpu time(s)  |  used memory(mb)  |  peak memory(mb)  
+--------------------------------------------------------------------------------------------------
+  import_device  |    1     |  3s(100%)   |    3(100%)    |        355        |        355        
+  optimize_gate  |    1     |   0s(0%)    |     0(0%)     |        367        |        367        
+  optimize_rtl   |    1     |   0s(0%)    |     0(0%)     |        361        |        367        
+    read_adc     |    2     |   0s(0%)    |     0(0%)     |        362        |        362        
+--------------------------------------------------------------------------------------------------
+      total      |    5     |     3s      |       3       |        367        |        367        
+--------------------------------------------------------------------------------------------------

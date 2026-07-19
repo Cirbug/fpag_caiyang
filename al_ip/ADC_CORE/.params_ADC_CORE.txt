@@ -1,0 +1,123 @@
+SINGLE : 1 : U : Dis :  :  : 
+APB : 0 : U : En :  :  : 
+PIB : 1 : U : En :  :  : 
+SINGLE_PASS : 0 : U : Dis :  :  : 
+REF_VOL : Internal : U : En : Internal;;External :  : 
+POLARITY : Unipolar : U : En : Unipolar;;Bipolar :  : 
+PL_CLK : 1 : U : En :  :  : 
+ADC_RATE : 1000 : U : Dis :  : 50 : 1000
+SERIAL : 0 : U : En :  :  : 
+PARALLEL : 1 : U : En :  :  : 
+CHA0_SEL : VP/VN : U : En : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA1_SEL : None : U : En : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA2_SEL : None : U : Dis : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA3_SEL : None : U : Dis : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA4_SEL : None : U : Dis : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA5_SEL : None : U : Dis : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA6_SEL : None : U : Dis : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA7_SEL : None : U : Dis : None;;VP/VN;;vauxP0/vauxN0;;vauxP1/vauxN1;;vauxP2/vauxN2;;vauxP3/vauxN3;;vauxP4/vauxN4;;vauxP5/vauxN5;;vauxP6/vauxN6;;vauxP7/vauxN7;;vauxP8/vauxN8;;vauxP9/vauxN9;;vauxP10/vauxN10;;vauxP11/vauxN11;;vauxP12/vauxN12;;vauxP13/vauxN13;;vauxP14/vauxN14;;vauxP15/vauxN15 :  : 
+CHA0_ENABLE : 0 : U : Dis :  :  : 
+CHA1_ENABLE : 0 : U : Dis :  :  : 
+CHA2_ENABLE : 0 : U : Dis :  :  : 
+CHA3_ENABLE : 0 : U : Dis :  :  : 
+CHA4_ENABLE : 0 : U : Dis :  :  : 
+CHA5_ENABLE : 0 : U : Dis :  :  : 
+CHA6_ENABLE : 0 : U : Dis :  :  : 
+CHA7_ENABLE : 0 : U : Dis :  :  : 
+RESOLUTION_SEL : 12 : U : En : 12;;10;;8;;6 :  : 
+CHANNEL0_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL0_UPPER : 4095 : U : Dis :  : 0 : 4095
+CHANNEL1_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL1_UPPER : 4095 : U : Dis :  : 0 : 4095
+CHANNEL2_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL2_UPPER : 4095 : U : Dis :  : 0 : 4095
+CHANNEL3_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL3_UPPER : 4095 : U : Dis :  : 0 : 4095
+CHANNEL4_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL4_UPPER : 4095 : U : Dis :  : 0 : 4095
+CHANNEL5_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL5_UPPER : 4095 : U : Dis :  : 0 : 4095
+CHANNEL6_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL6_UPPER : 4095 : U : Dis :  : 0 : 4095
+CHANNEL7_LOWER : 0 : U : Dis :  : 0 : 4095
+CHANNEL7_UPPER : 4095 : U : Dis :  : 0 : 4095
+INTER_DONE_MASK : 0 : U : Dis :  :  : 
+INTER_GTH_MASK : 0 : U : Dis :  :  : 
+INTER_LTH_MASK : 0 : U : Dis :  :  : 
+INTER_ERROR_MASK : 0 : U : Dis :  :  : 
+ANALOG_MUX_EN : 0 : G : En :  :  : 
+PHY_EXTERNAL_MUX_GAP : 0 : U : Dis : 0;;1;;2;;3;;4;;5;;6;;7;;8;;9;;10;;11;;12;;13;;14;;15 : 0 : 15
+REG_ADC_SOC_SEL : 0 : U : Dis :  :  : 
+PHY_EXTERNAL_MUX : 0 : U : Dis :  :  : 
+DIFF_ENABLE : 0 : G : En :  :  : 
+RES_SEL : 3 : G : En :  :  : 
+REF_SEL : 1 : G : En :  :  : 
+ADC_CLK_DIV : 0 : G : En :  :  : 
+ADC_CLK_SEL : 2 : G : En :  :  : 
+EXTERNAL_CHANNEL_SEL : 0 : G : En :  :  : 
+CHANNEL0_SEL : 16 : G : En :  :  : 
+CHANNEL1_SEL : 0 : G : En :  :  : 
+CHANNEL2_SEL : 0 : G : En :  :  : 
+CHANNEL3_SEL : 0 : G : En :  :  : 
+CHANNEL4_SEL : 0 : G : En :  :  : 
+CHANNEL5_SEL : 0 : G : En :  :  : 
+CHANNEL6_SEL : 0 : G : En :  :  : 
+CHANNEL7_SEL : 0 : G : En :  :  : 
+ADC_NON_FABRIC_MODE : 0 : G : En :  :  : 
+VP_VN : 1 : G : En :  :  : 
+VAUX0 : 0 : G : En :  :  : 
+VAUX1 : 0 : G : En :  :  : 
+VAUX2 : 0 : G : En :  :  : 
+VAUX3 : 0 : G : En :  :  : 
+VAUX4 : 0 : G : En :  :  : 
+VAUX5 : 0 : G : En :  :  : 
+VAUX6 : 0 : G : En :  :  : 
+VAUX7 : 0 : G : En :  :  : 
+VAUX8 : 0 : G : En :  :  : 
+VAUX9 : 0 : G : En :  :  : 
+VAUX10 : 0 : G : En :  :  : 
+VAUX11 : 0 : G : En :  :  : 
+VAUX12 : 0 : G : En :  :  : 
+VAUX13 : 0 : G : En :  :  : 
+VAUX14 : 0 : G : En :  :  : 
+VAUX15 : 0 : G : En :  :  : 
+REG_ADC_DISLVL : 0 : G : En :  :  : 
+REG_ADC_ENABLE : 1 : G : En :  :  : 
+ADC_CLK_GATE : 1 : G : En :  :  : 
+MODE_SEL : 3 : G : En :  :  : 
+CHANNEL_SEL : 0 : G : En :  :  : 
+ADC_CLK : 2000.0 : G : Dis :  :  : 
+CONTINUOUS : 0 : U : Dis :  :  : 
+CHA0_ENAB : 1 : G : En :  :  : 
+CHA1_ENAB : 1 : G : En :  :  : 
+CHA2_ENAB : 0 : G : En :  :  : 
+CHA3_ENAB : 0 : G : En :  :  : 
+CHA4_ENAB : 0 : G : En :  :  : 
+CHA5_ENAB : 0 : G : En :  :  : 
+CHA6_ENAB : 0 : G : En :  :  : 
+CHA7_ENAB : 0 : G : En :  :  : 
+SIM_FILE : ./ : U : En :  :  : 
+FREQ : 1 : U : En :  : 1 : 
+SINGLE_ENABLE : Channel0 : U : Dis : Channel0;;Channel1;;Channel2;;Channel3;;Channel4;;Channel5;;Channel6;;Channel7 :  : 
+CHAN0_LOWER : 0 : G : En :  :  : 
+CHAN1_LOWER : 0 : G : En :  :  : 
+CHAN2_LOWER : 0 : G : En :  :  : 
+CHAN3_LOWER : 0 : G : En :  :  : 
+CHAN4_LOWER : 0 : G : En :  :  : 
+CHAN5_LOWER : 0 : G : En :  :  : 
+CHAN6_LOWER : 0 : G : En :  :  : 
+CHAN7_LOWER : 0 : G : En :  :  : 
+CHAN0_UPPER : 4095 : G : En :  :  : 
+CHAN1_UPPER : 4095 : G : En :  :  : 
+CHAN2_UPPER : 4095 : G : En :  :  : 
+CHAN3_UPPER : 4095 : G : En :  :  : 
+CHAN4_UPPER : 4095 : G : En :  :  : 
+CHAN5_UPPER : 4095 : G : En :  :  : 
+CHAN6_UPPER : 4095 : G : En :  :  : 
+CHAN7_UPPER : 4095 : G : En :  :  : 
+PS_CLK : 0 : U : Dis :  :  : 
+OSC_CLK : 0 : U : Dis :  :  : 
+CLK_IN : 2000 : U : En :  : 700 : 14000
+ACTUAL_CLK : 142.857 : G : En :  :  : 
+SINGLE_SELECT : 0 : G : En :  :  : 
+MUX_ENABLE : 0 : G : En :  :  : 
